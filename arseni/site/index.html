@@ -57,7 +57,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;curso
 <style>
 .hero{background:var(--y);position:relative;overflow:hidden;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:20px}
-.hero h1{font-size:clamp(56px,10.5vw,150px);margin:0 0 22px;line-height:.92}
+.hero h1{font-size:clamp(52px,8.6vw,122px);margin:0 0 22px;line-height:.92}
 .hero h1 span{display:block;overflow:hidden}.hero h1 span i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.2,.9,.2,1) both}
 .hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s}
 @keyframes rise{from{transform:translateY(105%)}}
@@ -113,7 +113,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;curso
 .tnav{position:absolute;left:0;right:0;bottom:0;height:14cqw;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:5}
 .tnav i{width:5.6cqw;height:4.4cqw;border-radius:1.3cqw;background:#fff;opacity:.5}.tnav i:first-child{opacity:.95}
 .tnav .plus{width:12cqw;height:7.4cqw;border-radius:2cqw;opacity:1;box-shadow:-.9cqw 0 0 #25f4ee,.9cqw 0 0 #fe2c55;display:grid;place-items:center;color:#000;font:800 5.4cqw/1 Inter,sans-serif}
-.tt{position:absolute;left:0;right:0;top:0;bottom:14cqw;will-change:transform}
+.ttk{position:absolute;left:0;right:0;top:0;bottom:14cqw;will-change:transform}
 .tk{position:absolute;left:0;right:0;height:100%;overflow:hidden;background:var(--tint,#222)}
 .tk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:2;pointer-events:none}
 .tk .tbg{position:absolute;left:-14%;top:-6%;width:128%;height:112%;object-fit:cover;filter:blur(14px) brightness(.55) saturate(1.2);opacity:.62}
@@ -141,17 +141,17 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;curso
 .trail .lk svg{fill:#ff2b55}
 .tmeta{position:absolute;left:3.6cqw;right:16cqw;bottom:3.4cqw;z-index:3;color:#fff;font-size:3.6cqw;line-height:1.38;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .tmeta b{display:flex;align-items:center;gap:1.6cqw;font-size:4.1cqw}.tmeta small{display:block;opacity:.75;font-size:3.3cqw;margin-top:.6cqw}
-.tmeta .house{display:inline-flex;align-items:center;gap:1cqw;background:var(--y);color:var(--k);font-size:2.9cqw;font-weight:800;padding:.4cqw 1.8cqw;border-radius:9cqw;text-shadow:none}
-.tmeta .house svg{width:2.8cqw;height:2.8cqw;fill:var(--k)}
+.tmeta .thouse{display:inline-flex;align-items:center;gap:1cqw;background:var(--y);color:var(--k);font-size:2.9cqw;font-weight:800;padding:.4cqw 1.8cqw;border-radius:9cqw;text-shadow:none}
+.tmeta .thouse svg{width:2.8cqw;height:2.8cqw;fill:var(--k)}
 .stamp{position:absolute;z-index:4;left:42%;top:66%;translate:-50% 0;rotate:-6deg;font:900 4.6cqw/1 Unbounded,sans-serif;padding:.55em .85em;border-radius:999px;border:2.5px solid var(--k);box-shadow:1.2cqw 1.2cqw 0 var(--k);white-space:nowrap;scale:0;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
 .stamp.bad{background:var(--r);color:#fff}.stamp.mid{background:#d6d1c4;color:var(--k)}.stamp.good{background:var(--y);color:var(--k)}
-.tk.on .stamp{scale:1;transition-delay:.2s}
+.tk.cur .stamp{scale:1;transition-delay:.2s}
 .clk{position:absolute;left:50%;bottom:0;translate:-50% 0;rotate:-3deg;display:flex;align-items:center;gap:10px;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:999px;padding:7px 18px 7px 7px;font:900 15px/1 Unbounded,sans-serif;white-space:nowrap;z-index:7;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
-.clk .dial{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--k);position:relative;flex:none}
-.clk .dial i{position:absolute;left:50%;bottom:50%;width:3px;height:10px;margin-left:-1.5px;background:var(--k);border-radius:2px;transform-origin:50% 100%;animation:hand 4s linear infinite}
-.clk .dial i+i{width:4px;height:7px;margin-left:-2px;animation-duration:40s}
-.phwrap.s0 .clk .dial i{animation-duration:.45s}.phwrap.s0 .clk .dial i+i{animation-duration:5s}
-.phwrap.s2 .clk .dial i{animation-duration:6s}
+.clk .cdial{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--k);position:relative;flex:none}
+.clk .cdial i{position:absolute;left:50%;bottom:50%;width:3px;height:10px;margin-left:-1.5px;background:var(--k);border-radius:2px;transform-origin:50% 100%;animation:hand 4s linear infinite}
+.clk .cdial i+i{width:4px;height:7px;margin-left:-2px;animation-duration:40s}
+.phwrap.s0 .clk .cdial i{animation-duration:.45s}.phwrap.s0 .clk .cdial i+i{animation-duration:5s}
+.phwrap.s2 .clk .cdial i{animation-duration:6s}
 @keyframes hand{to{transform:rotate(360deg)}}
 .note{font-size:13px;color:var(--g);margin-top:16px}
 @media(max-width:860px){.seg{display:grid;grid-template-columns:auto 1fr auto;width:100%}.seg button{padding:0 14px}.feedsec .in{grid-template-columns:1fr}.feedsec .lead{min-height:0}.phwrap{max-width:310px;order:2}.clk{font-size:13px}}
@@ -169,9 +169,9 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;curso
   </div>
   <div class="phwrap s0" id="phwrap">
    <div class="phone" role="img" aria-label="Telefon cu un feed de exemplu" id="phone">
-    <div class="screen s0" id="screen"><div class="tt" id="tt"></div><div class="island"></div><div class="ttop" aria-hidden="true"><span>Urmăriți</span><b>Pentru tine</b></div><div class="tnav" aria-hidden="true"><i></i><i></i><i class="plus">+</i><i></i><i></i></div></div>
+    <div class="screen s0" id="screen"><div class="ttk" id="tt"></div><div class="island"></div><div class="ttop" aria-hidden="true"><span>Urmăriți</span><b>Pentru tine</b></div><div class="tnav" aria-hidden="true"><i></i><i></i><i class="plus">+</i><i></i><i></i></div></div>
    </div>
-   <div class="clk" aria-hidden="true"><span class="dial"><i></i><i></i></span><span id="clkT">Ore întregi pe zi</span></div>
+   <div class="clk" aria-hidden="true"><span class="cdial"><i></i><i></i></span><span id="clkT">Ore întregi pe zi</span></div>
   </div>
  </div>
  <p class="in note">Postările din telefon sunt exemple inventate, ca să arate tiparul. Fețele sunt generate și nu aparțin unor persoane reale.</p>
@@ -543,12 +543,12 @@ function tkBait(p,i){const [f,u,c1,c2,cap,lk,cm,tint,fx,tag]=p,img=FACE[f];
  return `<article class="tk" style="top:${i*100}%;--tint:${tint}"><img class="tbg" src="${img}" alt=""><div class="tcap"><span class="c1">${esc(c1)}</span><span class="c2">${esc(c2)}</span></div><div class="tfc"><img src="${img}" alt="">${FX[fx]||''}</div>${rail(`<img class="ta" src="${img}" alt="">`,lk,cm,i%3===0)}<div class="tmeta"><b>${esc(u)}</b>${esc(cap)}<small>sunet original – ${esc(u.slice(1))}</small></div><span class="stamp bad">${esc(tag)}</span></article>`}
 function tkCre(n,p,i){const [u,c1,c2,cap,lk,cm,ic,tag,ac]=p,good=n===2;
  const av=good?`<span class="ta h" style="--ac:var(--y)">${STAR}</span>`:`<span class="ta" style="--ac:${ac}"></span>`;
- return `<article class="tk" style="top:${i*100}%;--tint:${good?'#1b1b1b':'#242424'}"><div class="tcap"><span class="c1">${esc(c1)}</span><span class="c2">${esc(c2)}</span></div><div class="tile"><svg class="ic" viewBox="0 0 24 24">${ICO[ic]}</svg>${good?`<svg class="hs" viewBox="0 0 339 350"><use href="#st"/></svg>`:''}</div>${rail(av,lk,cm,good)}<div class="tmeta"><b>${esc(u)}${good?`<span class="house">${STAR}Casa ARSENI</span>`:''}</b>${esc(cap)}<small>${good?'contact@arseni.md':'sunet original – '+esc(u.slice(1))}</small></div><span class="stamp ${good?'good':'mid'}">${esc(tag)}</span></article>`}
+ return `<article class="tk" style="top:${i*100}%;--tint:${good?'#1b1b1b':'#242424'}"><div class="tcap"><span class="c1">${esc(c1)}</span><span class="c2">${esc(c2)}</span></div><div class="tile"><svg class="ic" viewBox="0 0 24 24">${ICO[ic]}</svg>${good?`<svg class="hs" viewBox="0 0 339 350"><use href="#st"/></svg>`:''}</div>${rail(av,lk,cm,good)}<div class="tmeta"><b>${esc(u)}${good?`<span class="thouse">${STAR}Casa ARSENI</span>`:''}</b>${esc(cap)}<small>${good?'contact@arseni.md':'sunet original – '+esc(u.slice(1))}</small></div><span class="stamp ${good?'good':'mid'}">${esc(tag)}</span></article>`}
 const tt=$('#tt'),screen=$('#screen'),phw=$('#phwrap'),btns=$$('.seg button');
 let st=0,idx=0,auto=false,vis=false,played=false,timer=null;
 function build(n){const L=n===0?[...BAIT,...BAIT]:n===1?CRE[0]:[...CRE[1],...CRE[1],...CRE[1],...CRE[1],...CRE[1]];
  tt.innerHTML=L.map((p,i)=>n===0?tkBait(p,i):tkCre(n,p,i)).join('');idx=0;tt.style.transition='none';tt.style.transform='translateY(0)';mark()}
-function mark(){tt.querySelectorAll('.tk').forEach((e,i)=>e.classList.toggle('on',i===idx))}
+function mark(){tt.querySelectorAll('.tk').forEach((e,i)=>e.classList.toggle('cur',i===idx))}
 function go(i,d){idx=i;tt.style.transition=`transform ${d}s cubic-bezier(.65,0,.35,1)`;tt.style.transform=`translateY(${-i*100}%)`;mark()}
 function run(){clearTimeout(timer);if(rm||!vis)return;const k=idx,n=st;let hold,sw;
  if(n===0){if(k>=12){if(auto)timer=setTimeout(()=>setFeed(1),500);return}hold=k===0?1.3:Math.max(.12,.8*Math.pow(.74,k-1));sw=Math.max(.14,.42*Math.pow(.86,k))}
