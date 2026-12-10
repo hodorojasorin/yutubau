@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ro" class="in-project snd" data-mode="major">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Cum ne schimbă tonalitatea starea · Sorin Arseni Hodoroja</title>
+    <meta
+      name="description"
+      content="Proiectul 09 · Bazele sunetului: cum tonalitatea (majoră sau minoră) ne afectează starea emoțională. Prezentare interactivă, cu sunet."
+    />
+    <meta name="theme-color" content="#3047ff" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/sunet.css" />
+    <link rel="stylesheet" href="css/tonalitate.css" />
+    <link rel="stylesheet" href="css/remote.css" />
+  </head>
+  <body>
+    <!-- cerul din spate: nori ziua, stele noaptea -->
+    <div class="tn-sky" aria-hidden="true">
+      <svg class="tn-clouds" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <path d="M-60 210 C 60 120 220 150 270 200 C 330 110 520 120 560 220 C 640 200 720 250 700 300 L -60 300 Z" />
+        <path d="M980 120 C 1060 40 1220 60 1260 130 C 1340 70 1500 100 1520 180 C 1600 170 1680 220 1660 260 L 960 260 C 930 210 940 150 980 120 Z" />
+        <path d="M520 640 C 600 560 760 580 800 650 C 880 600 1040 620 1060 700 L 500 700 C 480 680 490 660 520 640 Z" />
+        <path d="M1200 560 C 1260 500 1380 520 1400 580 C 1460 550 1560 580 1580 640 L 1180 640 Z" />
+      </svg>
+      <i class="tn-stars"></i>
+    </div>
+
+    <div class="project snd-deck" id="p-ton" data-late="540">
+      <header class="recbar">
+        <div class="wrap">
+          <div class="rec-left">
+            <span class="sn-logo"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Bazele sunetului · 09</span></span>
+            <button type="button" class="back mono" id="sn-back">← Proiecte</button>
+            <button type="button" class="rec mono" id="sn-rec" title="Click: cronometrul pornește de la zero">
+              <span class="tc" id="sn-tc">00:00</span>
+            </button>
+          </div>
+          <nav class="mono" aria-label="Secțiuni">
+            <a href="#tn-titlu">Start</a>
+            <a href="#tn-experiment">Experiment</a>
+            <a href="#tn-harta">Harta</a>
+            <a href="#tn-moduri">Moduri</a>
+            <a href="#tn-film">Film</a>
+            <a href="#tn-concluzie">Concluzia</a>
+          </nav>
+          <button type="button" class="sn-sound" id="sn-sound" aria-pressed="false">
+            <i aria-hidden="true"><b></b><b></b><b></b></i><span>Pornește sunetul</span>
+          </button>
+        </div>
+      </header>
+      <div class="wipe" id="sn-wipe" aria-hidden="true"></div>
+      <nav class="pager mono" id="sn-pager" aria-label="Slide-uri"></nav>
+
+      <main>
+        <!-- ============ 1 · TITLU ============ -->
+        <section class="slide tn-s tn-hero" id="tn-titlu" data-name="Titlu">
+          <div class="wrap">
+            <div class="bx tn-hello r" style="--i: 0">
+              <span class="sn-tag">Bazele sunetului · Proiectul 09</span>
+              <h1 class="tn-hey">Major<br />sau minor?</h1>
+              <hr class="dash" />
+              <p class="tn-sub sn-cond">Cum ne schimbă <b>tonalitatea</b> starea emoțională</p>
+              <p class="tn-by">
+                <b>Sorin Arseni Hodoroja</b> · USM · FJȘC · Producție Multimedia · Anul I
+              </p>
+              <div class="sn-btns" data-rm-group="Aceeași melodie">
+                <button type="button" class="sn-btn big main" data-tune="major">☀ În major</button>
+                <button type="button" class="sn-btn big" data-tune="minor">☾ În minor</button>
+              </div>
+            </div>
+            <div class="tn-art r" style="--i: 1" aria-hidden="true">
+              <div class="tn-orb"><i></i></div>
+              <svg class="tn-phones" viewBox="0 0 400 400">
+                <path class="hp-band" d="M70 230 C 60 90 340 90 330 230" />
+                <path class="hp-band-in" d="M92 228 C 86 118 314 118 308 228" />
+                <g class="hp-cup hp-l">
+                  <rect x="40" y="200" width="86" height="130" rx="34" />
+                  <rect class="hp-pad" x="96" y="214" width="40" height="104" rx="18" />
+                </g>
+                <g class="hp-cup hp-r">
+                  <rect x="274" y="200" width="86" height="130" rx="34" />
+                  <rect class="hp-pad" x="264" y="214" width="40" height="104" rx="18" />
+                </g>
+                <g class="hp-notes">
+                  <path d="M168 210 v-62 l46 -12 v62" />
+                  <ellipse cx="160" cy="212" rx="12" ry="9" />
+                  <ellipse cx="206" cy="200" rx="12" ry="9" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Ce simțiți când auziți asta?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="do">🔊 Înainte de toate: apasă pe laptop „Pornește sunetul” (o singură dată)</p>
+            <p data-k="say">
+              Bună ziua! Mă numesc <b>Sorin Arseni Hodoroja</b>. Astăzi vă arăt cum
+              <b>tonalitatea</b>, majoră sau minoră, ne schimbă starea.
+            </p>
+            <p data-k="say">Ascultați aceeași melodie de două ori.</p>
+            <p data-k="do">▶ „În major”, apoi „În minor”: culorile prezentării se schimbă și ele</p>
+            <p data-k="go">→ experimentul</p>
+          </div>
+        </section>
+
+        <!-- ============ 2 · EXPERIMENTUL ============ -->
+        <section class="slide tn-s" id="tn-experiment" data-name="Experimentul">
+          <div class="wrap tn-exp">
+            <div class="bx bx-pad tn-titlebox r" style="--i: 0">
+              <span class="sn-tag">01 · Experiment cu voi</span>
+              <h2 class="sn-h">Aceeași melodie, <em>două variante</em></h2>
+              <p class="sn-lede">Ascultați A și B. Ridicați mâna: <b>care vi se pare mai veselă?</b></p>
+              <button type="button" class="sn-btn tn-reveal-btn" data-reveal>👀 Ce s-a schimbat?</button>
+            </div>
+            <div class="tn-ab r" style="--i: 1" data-ab>
+              <div class="ab-card bx" data-v="a">
+                <div class="bx-head" style="--hc: var(--yellow)">A<small>Varianta</small></div>
+                <div class="ab-body">
+                  <span class="bx-label">aceeași melodie · 116 bpm · pian</span>
+                  <button type="button" class="sn-btn main" data-play="a">▶ Ascultă A</button>
+                  <hr class="dash" />
+                  <p class="ab-reveal sn-cond">Major <span>→</span> luminos</p>
+                </div>
+              </div>
+              <div class="ab-card bx" data-v="b">
+                <div class="bx-head" style="--hc: #b6a4ff">B<small>Varianta</small></div>
+                <div class="ab-body">
+                  <span class="bx-label">aceeași melodie · 116 bpm · pian</span>
+                  <button type="button" class="sn-btn main" data-play="b">▶ Ascultă B</button>
+                  <hr class="dash" />
+                  <p class="ab-reveal sn-cond">Minor <span>→</span> apăsător</p>
+                </div>
+              </div>
+            </div>
+            <div class="tn-ab-foot bx bx-pad r" style="--i: 2">
+              <p class="ab-fact">
+                Același tempo, același instrument, aceleași note… în afară de <b>două</b>: Mi și La
+                coboară cu un semiton. Mahler a făcut exact asta în <b>Simfonia nr. 1</b>: „Frère
+                Jacques” în minor devine marș funebru.
+              </p>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Cât de mică e, de fapt, diferența?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">Facem un mic experiment. Vă pun aceeași melodie de două ori: A și B.</p>
+            <p data-k="do">▶ A, apoi ▶ B. Întreabă: „Ridicați mâna, cui i s-a părut A mai veselă?”</p>
+            <p data-k="say">
+              Majoritatea aleg A. A e în <b>major</b>, B e în <b>minor</b>. Tempoul, instrumentul,
+              ritmul sunt identice.
+            </p>
+            <p data-k="do">👀 „Ce s-a schimbat?”</p>
+            <p data-k="say">
+              Compozitorul Gustav <b>Mahler</b> a făcut asta în Simfonia nr. 1: a luat „Frère
+              Jacques” și, în minor, a devenit marș funebru.
+            </p>
+            <p data-k="go">→ o singură notă</p>
+          </div>
+        </section>
+
+        <!-- ============ 3 · O SINGURĂ NOTĂ ============ -->
+        <section class="slide tn-s" id="tn-nota" data-name="O singură notă">
+          <div class="wrap tn-2col">
+            <div class="bx bx-pad tn-titlebox r" style="--i: 0">
+              <span class="sn-tag">02 · Major vs minor</span>
+              <h2 class="sn-h">Totul stă într-o <em>singură notă</em></h2>
+              <p class="sn-lede">
+                Un acord are trei note. În <b>major</b> nota din mijloc (terța) e sus, în
+                <b>minor</b> coboară cu un semiton. Atât. Și creierul simte imediat.
+              </p>
+              <div class="sn-btns tn-chords" data-rm-group="Acorduri">
+                <button type="button" class="sn-btn" data-chord="major">☀ Acord major <span class="k">Do·Mi·Sol</span></button>
+                <button type="button" class="sn-btn" data-chord="minor">☾ Acord minor <span class="k">Do·Mi♭·Sol</span></button>
+                <button type="button" class="sn-btn" data-arp="major">☀ Arpegiu major</button>
+                <button type="button" class="sn-btn" data-arp="minor">☾ Arpegiu minor</button>
+              </div>
+            </div>
+            <div class="bx tn-piano-box r" style="--i: 1">
+              <div class="bx-head" style="--hc: var(--yellow)">Pian<small>Do4 → Do5 · apasă pe clape</small></div>
+              <div class="tn-piano" data-piano data-rm="off" aria-label="Pian: apasă pe clape"></div>
+              <p class="tn-third"><b>Mi</b> sau <b>Mi♭</b> = un semiton = zi sau noapte</p>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Doar tonalitatea contează?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">
+              Diferența e mai mică decât pare. Un acord are trei note: <b>Do, Mi, Sol</b>.
+            </p>
+            <p data-k="do">▶ Acord major, apoi ▶ Acord minor</p>
+            <p data-k="say">
+              În minor, doar nota din mijloc coboară puțin: <b>Mi</b> devine <b>Mi bemol</b>. O
+              singură clapă, și starea se schimbă.
+            </p>
+            <p data-k="do">poți apăsa și pe clapele pianului de pe ecran</p>
+            <p data-k="go">→ harta emoțiilor</p>
+          </div>
+        </section>
+
+        <!-- ============ 4 · HARTA EMOȚIILOR ============ -->
+        <section class="slide tn-s" id="tn-harta" data-name="Harta emoțiilor">
+          <div class="wrap tn-map-wrap">
+            <div class="tn-map-side">
+              <div class="bx bx-pad tn-titlebox r" style="--i: 0">
+                <span class="sn-tag">03 · Tonalitate + tempo</span>
+                <h2 class="sn-h">Harta <em>emoțiilor</em></h2>
+                <p class="sn-lede">
+                  Tonalitatea spune dacă e <b>plăcut sau trist</b>. Tempoul spune câtă <b>energie</b> are.
+                  Apasă oriunde pe hartă.
+                </p>
+              </div>
+              <div class="bx tn-read r" style="--i: 1">
+                <span class="bx-label">acum se aude</span>
+                <b id="tn-read-mood">Apasă pe hartă</b>
+                <span id="tn-read-tech">tonalitate · tempo</span>
+              </div>
+              <div class="sn-btns tn-quads r" style="--i: 2" data-rm-group="Colțurile hărții">
+                <button type="button" class="sn-btn" data-quad="0.85,0.85">☀ Vesel</button>
+                <button type="button" class="sn-btn" data-quad="0.85,0.15">☀ Calm</button>
+                <button type="button" class="sn-btn" data-quad="0.15,0.15">☾ Trist</button>
+                <button type="button" class="sn-btn" data-quad="0.15,0.85">☾ Tensionat</button>
+                <button type="button" class="sn-btn on" data-stop>■ Stop</button>
+              </div>
+            </div>
+            <div class="bx tn-map r" style="--i: 1" data-map data-rm="off">
+              <span class="q q1">Vesel<small>energic</small></span>
+              <span class="q q2">Calm<small>liniștit</small></span>
+              <span class="q q3">Trist<small>melancolic</small></span>
+              <span class="q q4">Tensionat<small>neliniștit</small></span>
+              <span class="ax ax-x"><b>☾ minor</b><b>major ☀</b></span>
+              <span class="ax ax-y"><b class="lo">lent</b><b class="hi">rapid</b></span>
+              <i class="tn-dot" aria-hidden="true"></i>
+              <span class="tn-src">după modelul circumplex · J. A. Russell, 1980</span>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Există ceva între major și minor?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">
+              Starea nu vine doar din tonalitate. Psihologul James <b>Russell</b> a pus emoțiile pe
+              o hartă: cât de plăcute sunt și câtă energie au.
+            </p>
+            <p data-k="say">
+              La muzică e la fel: <b>majorul</b> ne duce spre plăcut, <b>minorul</b> spre trist, iar
+              <b>tempoul</b> dă energia.
+            </p>
+            <p data-k="do">▶ „Vesel”, apoi „Trist”, apoi „Tensionat”. Poți apăsa și direct pe hartă.</p>
+            <p data-k="say">Minor și rapid nu mai e trist, e <b>neliniștit</b>: muzică de urmărire.</p>
+            <p data-k="do">■ Stop înainte să treci mai departe</p>
+            <p data-k="go">→ modurile</p>
+          </div>
+        </section>
+
+        <!-- ============ 5 · MODURILE ============ -->
+        <section class="slide tn-s" id="tn-moduri" data-name="Modurile">
+          <div class="wrap">
+            <div class="bx bx-pad tn-titlebox tn-wide r" style="--i: 0">
+              <span class="sn-tag">04 · Nuanțele dintre major și minor</span>
+              <h2 class="sn-h">Din <em>lumină</em> în întuneric</h2>
+              <p class="sn-lede">
+                Mai sunt cinci moduri. Fiecare coboară câte o notă și sună mai „întunecat”.
+                Aceeași melodie, șapte stări.
+              </p>
+            </div>
+            <div class="tn-modes r" style="--i: 1" data-modes>
+              <button type="button" class="tm" data-mode-i="0" style="--tc: #fff3a0"><i class="hole"></i><b>Lid</b><span class="sn-cond">Lidian</span><small>visător, magic</small></button>
+              <button type="button" class="tm" data-mode-i="1" style="--tc: var(--yellow)"><i class="hole"></i><b>Ion</b><span class="sn-cond">Ionian = major</span><small>luminos</small></button>
+              <button type="button" class="tm" data-mode-i="2" style="--tc: var(--lime)"><i class="hole"></i><b>Mix</b><span class="sn-cond">Mixolidian</span><small>relaxat, rock</small></button>
+              <button type="button" class="tm" data-mode-i="3" style="--tc: var(--cyan)"><i class="hole"></i><b>Dor</b><span class="sn-cond">Dorian</span><small>trist, dar cu speranță</small></button>
+              <button type="button" class="tm" data-mode-i="4" style="--tc: #a48bff"><i class="hole"></i><b>Eol</b><span class="sn-cond">Eolian = minor</span><small>trist</small></button>
+              <button type="button" class="tm" data-mode-i="5" style="--tc: #6b55d6"><i class="hole"></i><b>Fri</b><span class="sn-cond">Frigian</span><small>întunecat, exotic</small></button>
+              <button type="button" class="tm" data-mode-i="6" style="--tc: #3a2f86"><i class="hole"></i><b>Loc</b><span class="sn-cond">Locrian</span><small>instabil, nu se odihnește</small></button>
+            </div>
+            <div class="bx tn-scale-box r" style="--i: 2">
+              <span class="bx-label">gama</span>
+              <div class="tn-scale" aria-hidden="true" data-scale></div>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Și dacă punem muzica peste o imagine?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">
+              Între major și minor nu e un perete, e o <b>scară</b>. Muzicienii îi spun „moduri”.
+            </p>
+            <p data-k="do">▶ Lidian, Ionian, Dorian, Eolian, Locrian (de la stânga la dreapta)</p>
+            <p data-k="say">
+              Fiecare mod coboară câte o notă. Cu cât coboară mai multe, cu atât sună mai
+              <b>întunecat</b>. Ultimul, locrianul, aproape nu se folosește: nu are unde să „se odihnească”.
+            </p>
+            <p data-k="go">→ aceeași scenă de film</p>
+          </div>
+        </section>
+
+        <!-- ============ 6 · FILMUL ============ -->
+        <section class="slide tn-s" id="tn-film" data-name="Aceeași scenă">
+          <div class="wrap">
+            <div class="bx tn-work r" style="--i: 0">
+              <div class="tn-work-l">
+                <div class="bx-head" style="--hc: #fff">Scena<small>05 · Muzică pentru imagine</small></div>
+                <div class="tn-work-body">
+                  <span class="bx-label">regia: coloana sonoră</span>
+                  <p class="tn-work-t sn-cond">Aceeași scenă, altă poveste</p>
+                  <hr class="dash" />
+                  <p class="sn-lede">Imaginea nu se schimbă deloc. Doar muzica. Uitați-vă ce credem că urmează.</p>
+                  <div class="tn-film-btns" data-rm-group="Coloana sonoră">
+                    <button type="button" class="sn-btn" data-film="major">☀ Muzică în major <span>→</span></button>
+                    <button type="button" class="sn-btn" data-film="minor">☾ Muzică în minor <span>→</span></button>
+                    <button type="button" class="sn-btn" data-film="none">🔇 Fără muzică <span>→</span></button>
+                  </div>
+                </div>
+              </div>
+              <figure class="tn-scene" data-scene>
+                <svg viewBox="0 0 640 400" role="img" aria-label="O casă la marginea drumului, un om merge spre ușă">
+                  <rect class="sc-sky" width="640" height="400" />
+                  <path class="sc-cloud" d="M60 90 c20 -30 70 -26 84 2 c24 -16 64 -6 66 24 h-160 c-10 -12 -6 -22 10 -26z" />
+                  <circle class="sc-orb" cx="530" cy="86" r="36" />
+                  <path class="sc-hill2" d="M0 250 Q140 196 300 236 T640 214 V400 H0Z" />
+                  <path class="sc-hill" d="M0 300 Q180 250 340 292 T640 282 V400 H0Z" />
+                  <path class="sc-road" d="M250 400 C 300 360 360 330 392 300 L 414 300 C 400 336 380 370 372 400 Z" />
+                  <g class="sc-house">
+                    <rect class="sc-wall" x="372" y="190" width="154" height="112" />
+                    <path class="sc-roof" d="M358 196 L449 130 L540 196Z" />
+                    <rect class="sc-win" x="390" y="214" width="34" height="30" />
+                    <rect class="sc-win" x="482" y="214" width="30" height="30" />
+                    <rect class="sc-doorway" x="436" y="240" width="28" height="62" />
+                    <rect class="sc-door" x="436" y="240" width="28" height="62" />
+                  </g>
+                  <g class="sc-tree"><rect x="104" y="232" width="10" height="56" /><circle cx="109" cy="222" r="30" /></g>
+                  <g class="sc-man">
+                    <circle cx="0" cy="-46" r="8" />
+                    <path d="M0 -38 V-16 M0 -32 L-9 -20 M0 -32 L9 -20 M0 -16 L-8 0 M0 -16 L8 0" />
+                  </g>
+                  <rect class="sc-fog" x="0" y="250" width="640" height="150" />
+                </svg>
+                <figcaption class="tn-cap" data-cap>Alege o coloană sonoră ▶</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Unde mai auzim asta în fiecare zi?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">
+              În film, muzica decide ce simțim <b>înainte</b> să se întâmple ceva. Vă arăt aceeași
+              scenă: un om merge spre o casă.
+            </p>
+            <p data-k="do">▶ „în major”: pare o vizită la cineva drag</p>
+            <p data-k="do">▶ „în minor”: aceeași scenă devine suspans</p>
+            <p data-k="say">Imaginea e identică. <b>Muzica scrie povestea.</b></p>
+            <p data-k="go">→ sunetele din telefon</p>
+          </div>
+        </section>
+
+        <!-- ============ 7 · TELEFONUL ============ -->
+        <section class="slide tn-s" id="tn-telefon" data-name="Sunetele din telefon">
+          <div class="wrap tn-2col">
+            <div class="bx bx-pad tn-titlebox r" style="--i: 0">
+              <span class="sn-tag">06 · Sound design în aplicații</span>
+              <h2 class="sn-h">Telefonul vorbește în <em>major</em> și <em>minor</em></h2>
+              <p class="sn-lede">
+                <b>Urcă și major</b> = a mers. <b>Coboară și minor</b> = ceva nu e în regulă. Fără să
+                citim nimic, știm ce s-a întâmplat.
+              </p>
+              <div class="tn-ui" data-rm-group="Sunete de interfață">
+                <button type="button" class="sn-btn" data-ui="ok">✓ Plată reușită</button>
+                <button type="button" class="sn-btn" data-ui="msg">💬 Mesaj nou</button>
+                <button type="button" class="sn-btn" data-ui="err">✕ Eroare</button>
+                <button type="button" class="sn-btn" data-ui="bat">🔋 Baterie descărcată</button>
+              </div>
+            </div>
+            <div class="tn-phone r" style="--i: 1" aria-hidden="true">
+              <div class="ph-scr">
+                <span class="ph-time">14:22</span>
+                <div class="ph-toast" data-toast><i></i><b></b><span></span></div>
+                <div class="ph-wave" data-wave><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>De ce unele note „se freacă”?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">
+              Nu doar filmele. Telefonul vostru face asta de zeci de ori pe zi.
+            </p>
+            <p data-k="do">▶ „Plată reușită”, apoi ▶ „Eroare”</p>
+            <p data-k="say">
+              Reușita: note care <b>urcă</b>, în major. Eroarea: note care <b>coboară</b>, mai joase și
+              mai „aspre”. Fără să citim nimic, știm ce s-a întâmplat.
+            </p>
+            <p data-k="go">→ tensiunea</p>
+          </div>
+        </section>
+
+        <!-- ============ 8 · TENSIUNEA ============ -->
+        <section class="slide tn-s" id="tn-tensiune" data-name="Liniște sau tensiune">
+          <div class="wrap">
+            <div class="bx bx-pad tn-titlebox tn-wide r" style="--i: 0">
+              <span class="sn-tag">07 · Consonanță și disonanță</span>
+              <h2 class="sn-h">Note care se <em>odihnesc</em>, note care se <em>freacă</em></h2>
+              <p class="sn-lede">
+                Două note împreună pot suna liniștit sau tensionat. Filmele de groază trăiesc din
+                „frecare”, finalurile fericite din „odihnă”.
+              </p>
+            </div>
+            <div class="tn-int r" style="--i: 1" data-int>
+              <button type="button" class="ti" data-iv="12" data-t="5"><b>Octavă</b><span>Do + Do</span></button>
+              <button type="button" class="ti" data-iv="7" data-t="12"><b>Cvintă</b><span>Do + Sol</span></button>
+              <button type="button" class="ti" data-iv="4" data-t="26"><b>Terță mare</b><span>Do + Mi</span></button>
+              <button type="button" class="ti" data-iv="3" data-t="38"><b>Terță mică</b><span>Do + Mi♭</span></button>
+              <button type="button" class="ti" data-iv="6" data-t="86"><b>Triton</b><span>Do + Fa♯</span></button>
+              <button type="button" class="ti" data-iv="1" data-t="100"><b>Secundă mică</b><span>Do + Re♭</span></button>
+            </div>
+            <div class="tn-meter r" style="--i: 2">
+              <span>Liniște</span>
+              <div class="tm-bar"><i data-meter></i></div>
+              <span>Tensiune</span>
+              <button type="button" class="sn-btn main" data-resolve>↘ Tensiune → rezolvare</button>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Ce luăm cu noi de aici?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">Încă un ingredient: unele note sună bine împreună, altele se „freacă”.</p>
+            <p data-k="do">▶ Octavă, ▶ Cvintă, apoi ▶ Triton și ▶ Secundă mică</p>
+            <p data-k="say">
+              Tritonul și secunda mică creează <b>tensiune</b>: de aceea apar în filmele de groază.
+              Tensiunea vrea să fie rezolvată.
+            </p>
+            <p data-k="do">↘ „Tensiune → rezolvare”</p>
+            <p data-k="go">→ concluzia</p>
+          </div>
+        </section>
+
+        <!-- ============ 9 · CONCLUZIA ============ -->
+        <section class="slide tn-s" id="tn-concluzie" data-name="Concluzia">
+          <div class="wrap">
+            <div class="bx bx-pad tn-titlebox tn-wide r" style="--i: 0">
+              <span class="sn-tag">08 · Ce luăm cu noi</span>
+              <h2 class="sn-h">Muzica <em>scrie</em> emoția</h2>
+            </div>
+            <div class="tn-take">
+              <article class="bx tk r" style="--i: 1; --bxbg: var(--yellow)">
+                <span class="tk-n">01</span>
+                <h3>Major ≈ lumină, minor ≈ umbră</h3>
+                <p>Diferența e <b>o singură notă</b> (terța). Iar creierul o simte imediat.</p>
+              </article>
+              <article class="bx tk r" style="--i: 2; --bxbg: var(--lime)">
+                <span class="tk-n">02</span>
+                <h3>Tempoul dă energia</h3>
+                <p>Minor + lent = <b>trist</b>. Minor + rapid = <b>neliniștit</b>. Major + lent = <b>calm</b>.</p>
+              </article>
+              <article class="bx tk r" style="--i: 3; --bxbg: #b6a4ff">
+                <span class="tk-n">03</span>
+                <h3>În multimedia e o unealtă</h3>
+                <p>Filme, reclame, jocuri, aplicații: alegi tonalitatea ca pe o <b>culoare</b>.</p>
+              </article>
+            </div>
+            <div class="tn-sunrise r" style="--i: 4">
+              <button type="button" class="sn-btn big main" data-sunrise>▶ Din noapte în zi</button>
+              <span>minor → major, într-un singur acord final</span>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor">
+            <i>?</i>Întrebări?
+          </p>
+          <div class="sn" hidden>
+            <p data-k="say">Trei lucruri de luat acasă.</p>
+            <p data-k="say">
+              Unu: <b>majorul</b> sună a lumină, <b>minorul</b> a umbră, și diferența e o singură notă.
+            </p>
+            <p data-k="say">Doi: <b>tempoul</b> dă energia. Trei: în multimedia, tonalitatea e o unealtă, ca o culoare.</p>
+            <p data-k="do">▶ „Din noapte în zi”: pornește în minor și se termină în major</p>
+            <p data-k="go">→ mulțumesc</p>
+          </div>
+        </section>
+
+        <!-- ============ 10 · FINAL ============ -->
+        <section class="slide tn-s sn-final" id="tn-final" data-name="Final">
+          <div class="wrap">
+            <div class="bx tn-hello tn-bye r" style="--i: 0">
+              <span class="sn-tag">Bazele sunetului · Proiectul 09</span>
+              <h2 class="tn-hey">Mulțumesc!</h2>
+              <hr class="dash" />
+              <p class="tn-sub sn-cond">Toate sunetele au fost generate <b>în browser</b>, din cod. Niciun fișier audio.</p>
+              <div class="actions">
+                <a class="sn-btn main" id="sn-pdf" href="tonalitatea-si-emotiile.pdf" download>⤓ Descarcă PDF</a>
+                <button type="button" class="sn-btn" id="sn-share" data-rm="off">Copiază linkul</button>
+                <button type="button" class="sn-btn" id="sn-again">↺ De la început</button>
+              </div>
+              <p class="toast" id="sn-toast" role="status"></p>
+            </div>
+            <div class="sn-credits r" style="--i: 1">
+              <div>Prezintă<b>Sorin Arseni Hodoroja</b></div>
+              <div>Materia<b>Bazele sunetului</b></div>
+              <div>Specialitatea<b>Producție Multimedia, Anul I</b></div>
+              <div>Surse<b>K. Hevner (1935) · J. A. Russell (1980) · P. Juslin &amp; D. Västfjäll (2008)</b></div>
+            </div>
+          </div>
+          <div class="sn" hidden>
+            <p data-k="say">Mulțumesc pentru atenție!</p>
+            <p>prezentarea se poate descărca în PDF de aici</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/base.js"></script>
+    <script src="js/sunet-audio.js"></script>
+    <script src="js/sunet.js"></script>
+    <script src="js/tonalitate.js"></script>
+    <script src="js/remote-host.js"></script>
+  </body>
+</html>

@@ -1,0 +1,681 @@
+/* Bazele sunetului · șablonul comun pentru proiectele 09 (tonalitatea) și 10 (tratarea acustică).
+   Stil: cutii cu contur negru gros și umbră plină (neo-brutalism), titluri foarte groase, text monospace.
+   Fiecare prezentare își pune fundalul și culoarea de accent; componentele sunt aceleași.
+   Fonturile sunt pe site (fonts/), ca prezentarea să arate la fel și fără internet. */
+
+@font-face {
+  font-family: "Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/archivo-black-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/archivo-black-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(../fonts/oswald-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(../fonts/oswald-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/space-mono-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/space-mono-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/space-mono-latin-ext-700-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/space-mono-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- culori și fonturi ---------- */
+.snd-deck {
+  --k: #0d0d0d;
+  --paper: #f4f0e6;
+  --paper2: #ffffff;
+  --blue: #3047ff;
+  --night: #16134d;
+  --yellow: #ffd23f;
+  --lime: #c6f04d;
+  --purple: #7b5cff;
+  --red: #ff4d3d;
+  --orange: #ff7a1a;
+  --green: #2fbf71;
+  --cyan: #33c3ff;
+  --hl: var(--lime);
+  --heavy: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --cond: "Oswald", "Arial Narrow", sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --body: var(--mono);
+  --sh: 6px 6px 0 var(--k);
+  --sh-s: 4px 4px 0 var(--k);
+  --b: 3px solid var(--k);
+  /* fundația comună (base.css) folosește numele vechi */
+  --black: var(--paper);
+  --white: var(--k);
+  --mute: rgba(13, 13, 13, 0.62);
+  --bar: 76px;
+  color: var(--k);
+  font-family: var(--mono);
+}
+
+html.snd body {
+  background: var(--paper);
+}
+
+/* ---------- bara de sus: o fereastră cu celule ---------- */
+.snd-deck .recbar {
+  padding: 12px 18px 0;
+  background: none;
+}
+
+.snd-deck .recbar .wrap {
+  max-width: none;
+  height: 52px;
+  padding: 0;
+  gap: 0;
+  border: var(--b);
+  background: var(--paper2);
+  box-shadow: var(--sh-s);
+}
+
+.snd-deck .rec-left {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 0;
+}
+
+.sn-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-right: var(--b);
+  font: 700 12px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sn-logo i {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.sn-logo i b {
+  width: 4px;
+  background: var(--k);
+}
+
+.sn-logo i b:nth-child(1) {
+  height: 8px;
+}
+
+.sn-logo i b:nth-child(2) {
+  height: 18px;
+}
+
+.sn-logo i b:nth-child(3) {
+  height: 12px;
+}
+
+.sn-logo i b:nth-child(4) {
+  height: 15px;
+}
+
+.snd-deck .back,
+.snd-deck .rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-right: var(--b);
+  border-radius: 0;
+  background: transparent;
+  color: var(--k);
+  font: 700 12px var(--mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.snd-deck .back:hover,
+.snd-deck .rec:hover {
+  background: var(--hl);
+}
+
+.snd-deck .rec::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+.snd-deck .rec.late {
+  background: var(--red);
+  color: #fff;
+}
+
+.snd-deck .tc {
+  color: inherit;
+}
+
+.snd-deck .recbar nav {
+  gap: 0;
+  height: 100%;
+  margin-left: auto;
+}
+
+.snd-deck .recbar nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--k);
+  font: 700 12px var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.snd-deck .recbar nav a:hover {
+  color: var(--k);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.snd-deck .recbar nav a.on {
+  background: var(--k);
+  color: var(--hl);
+}
+
+/* butonul de sunet: browserele pornesc sunetul doar după un click pe laptop */
+.sn-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  margin-left: 0;
+  padding: 0 18px;
+  border: 0;
+  border-left: var(--b);
+  background: var(--hl);
+  color: var(--k);
+  font: 700 12.5px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sn-sound:not(.on):not(.mute) {
+  animation: sn-nudge 1.4s steps(2, start) infinite;
+}
+
+.sn-sound.on {
+  background: var(--k);
+  color: var(--hl);
+}
+
+.sn-sound.mute {
+  background: var(--paper);
+  color: var(--mute);
+}
+
+.sn-sound i {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.sn-sound i b {
+  width: 3px;
+  height: 4px;
+  background: currentColor;
+}
+
+.sn-sound.playing i b {
+  animation: sn-eq 0.55s ease-in-out infinite alternate;
+}
+
+.sn-sound.playing i b:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.sn-sound.playing i b:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes sn-eq {
+  to {
+    height: 14px;
+  }
+}
+
+@keyframes sn-nudge {
+  50% {
+    background: var(--yellow);
+  }
+}
+
+/* contorul din dreapta: pătrățele */
+.snd-deck .pager {
+  right: 18px;
+  gap: 6px;
+  padding: 8px 6px;
+  border: var(--b);
+  background: var(--paper2);
+  box-shadow: var(--sh-s);
+}
+
+.snd-deck .pager button {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--k);
+  border-radius: 0;
+  background: transparent;
+}
+
+.snd-deck .pager button.on {
+  height: 26px;
+  border-radius: 0;
+  border-color: var(--k);
+  background: var(--hl);
+}
+
+.snd-deck .pager .count {
+  color: var(--k);
+  font: 700 11px var(--mono);
+}
+
+.snd-deck .wipe {
+  top: calc(env(safe-area-inset-top, 0px) + 70px);
+  height: 5px;
+  background: var(--k);
+}
+
+/* ---------- slide-urile ---------- */
+.snd-deck .slide {
+  padding-block: calc(env(safe-area-inset-top, 0px) + var(--bar) + 14px) 58px;
+}
+
+.snd-deck .slide > .wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  padding-right: max(64px, env(safe-area-inset-right, 0px));
+}
+
+.slide .sn {
+  display: none !important;
+}
+
+/* ---------- componente ---------- */
+/* eticheta mică de deasupra titlului */
+.sn-tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 9px;
+  background: var(--purple);
+  color: #fff;
+  font: 700 12px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sn-h {
+  margin: 0 0 0.3em;
+  font-family: var(--heavy);
+  font-weight: 400;
+  font-size: clamp(36px, 4.6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sn-h em {
+  font-style: normal;
+  color: var(--k);
+  background: var(--hl);
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.sn-cond {
+  font-family: var(--cond);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.sn-lede {
+  margin: 0;
+  max-width: 640px;
+  font: 400 clamp(14px, 1.08vw, 17px) / 1.6 var(--mono);
+}
+
+.sn-lede b {
+  font-weight: 700;
+  background: var(--hl);
+  padding: 0 3px;
+}
+
+/* cutia: contur gros + umbră plină */
+.bx {
+  position: relative;
+  border: var(--b);
+  background: var(--bxbg, var(--paper2));
+  box-shadow: var(--sh);
+}
+
+.bx-pad {
+  padding: clamp(16px, 1.6vw, 26px);
+}
+
+/* capul negru cu titlu colorat (ca la cartonașele de servicii) */
+.bx-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px 10px;
+  background: var(--k);
+  color: var(--hc, var(--lime));
+  font-family: var(--heavy);
+  font-size: clamp(30px, 3.2vw, 56px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.bx-head small {
+  color: #fff;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.bx-label {
+  display: block;
+  margin: 0 0 4px;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dash {
+  border: 0;
+  border-top: 2px dashed var(--k);
+  margin: 14px 0;
+}
+
+/* butoane */
+.sn-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: var(--b);
+  border-radius: 0;
+  background: var(--paper2);
+  color: var(--k);
+  font: 700 13.5px/1.15 var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: var(--sh-s);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+
+.sn-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--k);
+}
+
+.sn-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--k);
+}
+
+.sn-btn.main {
+  background: var(--hl);
+}
+
+.sn-btn.on {
+  background: var(--k);
+  color: var(--hl);
+}
+
+.sn-btn .k {
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+
+.sn-btn.big {
+  min-height: 58px;
+  padding: 14px 22px;
+  font-size: 15px;
+}
+
+.sn-card {
+  border: var(--b);
+  background: var(--paper2);
+  box-shadow: var(--sh);
+  padding: clamp(14px, 1.4vw, 22px);
+}
+
+.sn-card h3 {
+  margin: 0 0 8px;
+  font: 400 clamp(18px, 1.5vw, 24px) / 1.05 var(--heavy);
+  text-transform: uppercase;
+}
+
+.sn-card p {
+  margin: 0;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.5;
+}
+
+.sn-src {
+  margin: 10px 0 0;
+  font: 400 11px var(--mono);
+  opacity: 0.75;
+}
+
+/* întrebarea care leagă slide-urile (apare și pe telecomandă) */
+.sn-next {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  transform: translateX(-50%);
+  border: var(--b);
+  background: var(--paper2);
+  box-shadow: var(--sh-s);
+  font: 700 12px var(--mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sn-next i {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 30px;
+  margin-right: 10px;
+  background: var(--k);
+  color: var(--hl);
+  font-style: normal;
+}
+
+.sn-next::after {
+  content: "→";
+  margin-left: 10px;
+  padding: 5px 10px;
+  border-left: var(--b);
+}
+
+/* ---------- final ---------- */
+.sn-final .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.sn-final .toast {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font: 700 12px var(--mono);
+}
+
+.sn-credits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 26px;
+  border: var(--b);
+  background: var(--paper2);
+  box-shadow: var(--sh);
+}
+
+.sn-credits div {
+  padding: 12px 14px;
+  border-right: var(--b);
+  font: 700 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sn-credits div:last-child {
+  border-right: 0;
+}
+
+.sn-credits b {
+  display: block;
+  margin-top: 4px;
+  font: 400 13px/1.35 var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- PDF: fără butoanele de navigare ---------- */
+html.sn-pdf .recbar,
+html.sn-pdf .pager,
+html.sn-pdf .wipe,
+html.sn-pdf .sn-next,
+html.sn-pdf .rm-btn,
+html.sn-pdf .sn-final .actions,
+html.sn-pdf .sn-final .toast {
+  display: none !important;
+}
+
+html.sn-pdf .snd-deck .slide {
+  padding-top: 40px;
+}
+
+@media (max-width: 1100px) {
+  .sn-logo span,
+  .snd-deck .recbar nav {
+    display: none;
+  }
+  .sn-sound {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .sn-credits {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sn-credits div:nth-child(2) {
+    border-right: 0;
+  }
+  .sn-credits div:nth-child(-n + 2) {
+    border-bottom: var(--b);
+  }
+  .sn-next {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .sn-next::after {
+    display: none;
+  }
+  .snd-deck .slide {
+    padding-bottom: 80px;
+  }
+  .snd-deck .slide > .wrap {
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  .sn-sound span {
+    display: none;
+  }
+  .snd-deck .back {
+    font-size: 0;
+  }
+  .snd-deck .back::before {
+    content: "←";
+    font-size: 16px;
+  }
+}

@@ -214,16 +214,17 @@
   }
   // cronometrul: dacă prezentarea are deja unul în bară (colocviu), telefonul arată exact același timp
   function elapsed() {
-    var el = document.getElementById("co-tc");
+    var el = document.getElementById("co-tc") || document.getElementById("sn-tc");
     if (el) {
       var p = el.textContent.trim().split(":").map(Number);
       if (p.length === 3 && p.every(isFinite)) return p[0] * 3600 + p[1] * 60 + p[2];
+      if (p.length === 2 && p.every(isFinite)) return p[0] * 60 + p[1];
     }
     return Math.floor((Date.now() - startAt) / 1000);
   }
   function resetTime() {
     startAt = Date.now();
-    var rec = document.getElementById("co-rec");
+    var rec = document.getElementById("co-rec") || document.getElementById("sn-rec");
     if (rec) rec.click();
   }
   function onData(m) {
@@ -266,7 +267,7 @@
       i: i,
       n: slides.length,
       name: s.dataset.name || txt(s.querySelector("h1,h2")),
-      q: txt(s.querySelector(".co-next")),
+      q: txt(s.querySelector(".co-next, .sn-next")),
       next: nx ? nx.dataset.name || txt(nx.querySelector("h1,h2")) : "",
       title: document.title,
       sec: elapsed(),

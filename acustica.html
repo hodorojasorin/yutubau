@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ro" class="in-project snd">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Tratarea acustică a unui spațiu · Sorin Arseni Hodoroja</title>
+    <meta
+      name="description"
+      content="Proiectul 10 · Bazele sunetului: tratarea acustică a unui spațiu. Bați din palme în camere diferite, vezi cum ricoșează sunetul și tratezi o cameră pe loc."
+    />
+    <meta name="theme-color" content="#f4f0e6" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/sunet.css" />
+    <link rel="stylesheet" href="css/acustica.css" />
+    <link rel="stylesheet" href="css/remote.css" />
+  </head>
+  <body>
+    <div class="project snd-deck" id="p-ac" data-late="540">
+      <header class="recbar">
+        <div class="wrap">
+          <div class="rec-left">
+            <span class="sn-logo"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Bazele sunetului · 10</span></span>
+            <button type="button" class="back mono" id="sn-back">← Proiecte</button>
+            <button type="button" class="rec mono" id="sn-rec" title="Click: cronometrul pornește de la zero">
+              <span class="tc" id="sn-tc">00:00</span>
+            </button>
+          </div>
+          <nav class="mono" aria-label="Secțiuni">
+            <a href="#ac-titlu">Start</a>
+            <a href="#ac-camere">Camere</a>
+            <a href="#ac-probleme">Probleme</a>
+            <a href="#ac-izolare">Izolare</a>
+            <a href="#ac-camera">Tratează</a>
+            <a href="#ac-final">Final</a>
+          </nav>
+          <button type="button" class="sn-sound" id="sn-sound" aria-pressed="false">
+            <i aria-hidden="true"><b></b><b></b><b></b></i><span>Pornește sunetul</span>
+          </button>
+        </div>
+      </header>
+      <div class="wipe" id="sn-wipe" aria-hidden="true"></div>
+      <nav class="pager mono" id="sn-pager" aria-label="Slide-uri"></nav>
+
+      <main>
+        <!-- ============ 1 · TITLU ============ -->
+        <section class="slide ac-s" id="ac-titlu" data-name="Titlu">
+          <div class="wrap ac-hero">
+            <div class="bx ac-hello r" style="--i: 0">
+              <span class="sn-tag">Bazele sunetului · Proiectul 10</span>
+              <h1 class="ac-hey">Tratarea acustică a unui spațiu</h1>
+              <p class="sn-lede">
+                De ce vocea sună „a baie” în unele camere și „a radio” în altele. Și ce poți face, chiar
+                și cu <b>buget de student</b>.
+              </p>
+              <div class="sn-btns">
+                <button type="button" class="sn-btn big main" data-clap-here>👏 Bate din palme aici</button>
+              </div>
+              <p class="ac-by"><b>Sorin Arseni Hodoroja</b> · USM · FJȘC · Producție Multimedia · Anul I</p>
+            </div>
+            <div class="ac-poster r" style="--i: 1" aria-hidden="true">
+              <svg class="ac-speaker" viewBox="0 0 300 380">
+                <g class="ac-waves">
+                  <path d="M232 110 q34 40 0 80" />
+                  <path d="M252 86 q56 64 0 128" />
+                  <path d="M272 62 q78 88 0 176" />
+                </g>
+                <rect class="sp-body" x="30" y="20" width="200" height="330" rx="18" />
+                <circle class="sp-tw" cx="130" cy="90" r="30" />
+                <circle class="sp-tw-in" cx="130" cy="90" r="11" />
+                <circle class="sp-wo" cx="130" cy="232" r="80" />
+                <circle class="sp-wo-mid" cx="130" cy="232" r="52" />
+                <circle class="sp-wo-in" cx="130" cy="232" r="20" />
+                <rect class="sp-port" x="96" y="326" width="68" height="12" rx="6" />
+              </svg>
+              <pre class="ac-code" data-code><span class="c-k">&gt; const</span> camera = {
+  rt60: <span class="c-s" data-code-rt>'1.96 s'</span>,
+  ecou: <span class="c-s">'da'</span>,
+  bas: <span class="c-s">'bubuie'</span>,
+  tratată: <span class="c-b" data-code-ok>false</span>
+}</pre>
+            </div>
+            <div class="bx ac-strip r" style="--i: 2">
+              <span class="ac-strip-h">În 10 slide-uri</span>
+              <ul>
+                <li><b>👏</b>Reverberație</li>
+                <li><b>〰️</b>Ecou</li>
+                <li><b>🔊</b>Bas</li>
+                <li><b>🧽</b>Absorbție</li>
+                <li><b>🔷</b>Difuzie</li>
+                <li><b>🧱</b>Izolare</li>
+              </ul>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Cum sună aceeași bătaie din palme în altă cameră?</p>
+          <div class="sn" hidden>
+            <p data-k="do">🔊 Înainte de toate: apasă pe laptop „Pornește sunetul” (o singură dată)</p>
+            <p data-k="say">
+              Bună ziua! Mă numesc <b>Sorin Arseni Hodoroja</b> și vă vorbesc despre <b>tratarea acustică</b>:
+              cum facem o cameră să sune bine.
+            </p>
+            <p data-k="do">👏 „Bate din palme aici”: așa sună o cameră goală, netratată</p>
+            <p data-k="say">Auziți coada aia lungă după palmă? Astăzi învățăm s-o controlăm.</p>
+            <p data-k="go">→ camerele</p>
+          </div>
+        </section>
+
+        <!-- ============ 2 · CAMERELE ============ -->
+        <section class="slide ac-s" id="ac-camere" data-name="Bate din palme">
+          <div class="wrap">
+            <div class="ac-row">
+              <div class="bx bx-pad ac-titlebox r" style="--i: 0">
+                <span class="sn-tag">01 · Reverberația</span>
+                <h2 class="sn-h">Bate din palme <em>în…</em></h2>
+                <p class="sn-lede">
+                  După ce te oprești, camera mai „sună”. Timpul până se stinge se numește <b>RT60</b>.
+                </p>
+              </div>
+              <div class="bx ac-scope-box r" style="--i: 1">
+                <div class="bx-head" style="--hc: var(--lime)">Ecoul<small data-scope-label>apasă pe o cameră</small></div>
+                <canvas class="ac-scope" data-scope width="900" height="220"></canvas>
+              </div>
+            </div>
+            <div class="ac-rooms r" style="--i: 2" data-rm-group="Camere">
+              <button type="button" class="ac-room" data-room="studio" data-rm-label="👏 Studio" style="--rc: var(--lime)">
+                <span class="rm-h">Studio</span><b class="rm-rt">0,25<small>s</small></b><span class="rm-s">tratat, „sec”</span><i>👏</i>
+              </button>
+              <button type="button" class="ac-room" data-room="living" data-rm-label="👏 Sufragerie" style="--rc: var(--yellow)">
+                <span class="rm-h">Sufragerie</span><b class="rm-rt">0,6<small>s</small></b><span class="rm-s">mobilă, covor</span><i>👏</i>
+              </button>
+              <button type="button" class="ac-room" data-room="clasa" data-rm-label="👏 Sală de clasă" style="--rc: var(--cyan)">
+                <span class="rm-h">Sală de clasă</span><b class="rm-rt">1,1<small>s</small></b><span class="rm-s">pereți goi, bănci</span><i>👏</i>
+              </button>
+              <button type="button" class="ac-room" data-room="baie" data-rm-label="👏 Baie" style="--rc: var(--orange)">
+                <span class="rm-h">Baie</span><b class="rm-rt">1,8<small>s</small></b><span class="rm-s">faianță, mică</span><i>👏</i>
+              </button>
+              <button type="button" class="ac-room" data-room="catedrala" data-rm-label="👏 Catedrală" style="--rc: #b6a4ff">
+                <span class="rm-h">Catedrală</span><b class="rm-rt">5<small>s</small></b><span class="rm-s">piatră, uriașă</span><i>👏</i>
+              </button>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Unde se duce sunetul, de fapt?</p>
+          <div class="sn" hidden>
+            <p data-k="say">Aceeași palmă, cinci camere. Ascultați cât rămâne sunetul în aer.</p>
+            <p data-k="do">▶ Studio, apoi Baie, apoi Catedrală</p>
+            <p data-k="say">
+              Timpul în care sunetul se stinge se numește <b>RT60</b>. În studio: un sfert de secundă. În
+              catedrală: cinci secunde.
+            </p>
+            <p data-k="say">Pentru voce și înregistrări vrem o cameră <b>scurtă</b>, nu o catedrală.</p>
+            <p data-k="go">→ unde se duce sunetul</p>
+          </div>
+        </section>
+
+        <!-- ============ 3 · RAZELE ============ -->
+        <section class="slide ac-s" id="ac-raze" data-name="Unde se duce sunetul">
+          <div class="wrap ac-2col">
+            <div class="ac-side">
+              <div class="bx bx-pad ac-titlebox r" style="--i: 0">
+                <span class="sn-tag">02 · Reflexiile</span>
+                <h2 class="sn-h">Sunetul <em>ricoșează</em></h2>
+                <p class="sn-lede">
+                  Din boxă, sunetul pleacă în toate direcțiile și lovește pereții. La urechea ta ajung
+                  <b>zeci de copii întârziate</b>. Pereții tari le trimit înapoi aproape întregi.
+                </p>
+              </div>
+              <div class="sn-btns r" style="--i: 1" data-rm-group="Camera văzută de sus">
+                <button type="button" class="sn-btn main" data-ray-go>📣 Trimite un sunet</button>
+                <button type="button" class="sn-btn on" data-walls="bare">Pereți goi</button>
+                <button type="button" class="sn-btn" data-walls="treated">Panouri pe pereți</button>
+              </div>
+              <div class="bx ac-count r" style="--i: 2">
+                <span class="bx-label">reflexii care ajung la tine</span>
+                <b data-ray-count>0</b>
+              </div>
+            </div>
+            <div class="bx ac-plan r" style="--i: 1">
+              <div class="bx-head" style="--hc: var(--orange)">Camera<small>văzută de sus · 5 × 4 m</small></div>
+              <canvas class="ac-rays" data-rays width="900" height="640"></canvas>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Ce probleme apar din cauza asta?</p>
+          <div class="sn" hidden>
+            <p data-k="say">Așa arată o cameră văzută de sus. Boxa trimite sunetul în toate direcțiile.</p>
+            <p data-k="do">📣 „Trimite un sunet” cu pereți goi</p>
+            <p data-k="say">
+              Fiecare linie e o reflexie. La urechea noastră ajung <b>zeci de copii</b>, toate puțin întârziate.
+            </p>
+            <p data-k="do">„Panouri pe pereți”, apoi încă o dată 📣</p>
+            <p data-k="say">Panourile „înghit” o parte din energie: reflexiile se sting mult mai repede.</p>
+            <p data-k="go">→ cele trei probleme</p>
+          </div>
+        </section>
+
+        <!-- ============ 4 · PROBLEMELE ============ -->
+        <section class="slide ac-s" id="ac-probleme" data-name="Trei probleme">
+          <div class="wrap">
+            <div class="bx bx-pad ac-titlebox ac-wide r" style="--i: 0">
+              <span class="sn-tag">03 · Ce strică sunetul</span>
+              <h2 class="sn-h">Trei <em>probleme</em> clasice</h2>
+            </div>
+            <div class="ac-cards">
+              <article class="bx ac-card r" style="--i: 1">
+                <div class="bx-head" style="--hc: var(--red)">Ecou<small>01</small></div>
+                <div class="ac-card-b">
+                  <span class="bx-label">problema</span>
+                  <p class="ac-card-t sn-cond">Ecoul „flutter”</p>
+                  <p class="ac-card-p">Doi pereți paraleli și goi își aruncă sunetul unul altuia: un „zing” metalic.</p>
+                  <div class="sn-btns" data-rm-group="Ecou flutter">
+                    <button type="button" class="sn-btn" data-prob="flutter">▶ Problema</button>
+                    <button type="button" class="sn-btn main" data-prob="flutter-fix">✓ Cu un panou</button>
+                  </div>
+                  <hr class="dash" />
+                  <p class="ac-big sn-cond">Paralel <span>→</span> zing</p>
+                </div>
+              </article>
+              <article class="bx ac-card r" style="--i: 2">
+                <div class="bx-head" style="--hc: var(--yellow)">Reverb<small>02</small></div>
+                <div class="ac-card-b">
+                  <span class="bx-label">problema</span>
+                  <p class="ac-card-t sn-cond">Reverberație prea lungă</p>
+                  <p class="ac-card-p">Silabele se suprapun. Vocea devine greu de înțeles, ca într-o sală goală.</p>
+                  <div class="sn-btns" data-rm-group="Reverberație lungă">
+                    <button type="button" class="sn-btn" data-prob="reverb">▶ Problema</button>
+                    <button type="button" class="sn-btn main" data-prob="reverb-fix">✓ Tratată</button>
+                  </div>
+                  <hr class="dash" />
+                  <p class="ac-big sn-cond">Gol <span>→</span> ecou</p>
+                </div>
+              </article>
+              <article class="bx ac-card r" style="--i: 3">
+                <div class="bx-head" style="--hc: var(--cyan)">Bas<small>03</small></div>
+                <div class="ac-card-b">
+                  <span class="bx-label">problema</span>
+                  <p class="ac-card-t sn-cond">Basul care bubuie</p>
+                  <p class="ac-card-p">În camerele mici, unele note joase se adună în colțuri și sună mult mai tare.</p>
+                  <div class="sn-btns" data-rm-group="Basul">
+                    <button type="button" class="sn-btn" data-prob="bass">▶ Problema</button>
+                    <button type="button" class="sn-btn main" data-prob="bass-fix">✓ Cu bass trap</button>
+                  </div>
+                  <hr class="dash" />
+                  <p class="ac-big sn-cond">Colț <span>→</span> bum</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Spuma de pe pereți oprește vecinii?</p>
+          <div class="sn" hidden>
+            <p data-k="say">Reflexiile creează trei probleme clasice.</p>
+            <p data-k="do">▶ Ecou: Problema, apoi „Cu un panou”</p>
+            <p data-k="say">Unu: <b>ecoul flutter</b>, un „zing” între doi pereți paraleli.</p>
+            <p data-k="do">▶ Reverb: Problema, apoi „Tratată”</p>
+            <p data-k="say">Doi: <b>reverberația lungă</b>. Vorbirea devine greu de înțeles.</p>
+            <p data-k="do">▶ Bas: Problema (ascultați nota care sare), apoi „Cu bass trap”</p>
+            <p data-k="say">Trei: <b>basul</b> se adună în colțuri, unele note sună mult mai tare.</p>
+            <p data-k="go">→ izolare vs tratare</p>
+          </div>
+        </section>
+
+        <!-- ============ 5 · IZOLARE ≠ TRATARE ============ -->
+        <section class="slide ac-s" id="ac-izolare" data-name="Izolare ≠ tratare">
+          <div class="wrap">
+            <div class="bx bx-pad ac-titlebox ac-wide r" style="--i: 0">
+              <span class="sn-tag">04 · Cea mai mare confuzie</span>
+              <h2 class="sn-h">Izolare <em>≠</em> tratare</h2>
+            </div>
+            <div class="ac-vs">
+              <article class="bx ac-vs-card r" style="--i: 1; --bxbg: var(--lime)">
+                <span class="bx-label">izolarea</span>
+                <h3>Sunetul nu iese, nu intră</h3>
+                <p>Se face cu <b>masă și etanșare</b>: pereți grei, uși masive, fără fante. Scumpă, se face la construcție.</p>
+              </article>
+              <article class="bx ac-vs-card r" style="--i: 2; --bxbg: #b6a4ff">
+                <span class="bx-label">tratarea</span>
+                <h3>Sunetul sună bine înăuntru</h3>
+                <p>Se face cu <b>absorbție și difuzie</b>: panouri, covoare, perdele, rafturi. Ieftină, o faci tu.</p>
+              </article>
+              <div class="bx ac-neighbor r" style="--i: 3">
+                <div class="bx-head" style="--hc: var(--yellow)">Vecinul<small>test</small></div>
+                <div class="ac-nb-body">
+                  <div class="sn-btns" data-rm-group="Muzica">
+                    <button type="button" class="sn-btn main" data-music>🎵 Pornește muzica</button>
+                    <button type="button" class="sn-btn" data-neighbor>👂 Ascultă ca vecinul</button>
+                  </div>
+                  <div class="sn-btns ac-walls" data-rm-group="Peretele">
+                    <button type="button" class="sn-btn on" data-wall="none">Perete simplu</button>
+                    <button type="button" class="sn-btn" data-wall="foam">+ Spumă</button>
+                    <button type="button" class="sn-btn" data-wall="mass">Perete dublu + etanșare</button>
+                  </div>
+                  <div class="ac-meter">
+                    <span class="bx-label">cât aude vecinul</span>
+                    <div class="ac-bar"><i data-nb-bar></i></div>
+                    <b data-nb-pc>—</b>
+                  </div>
+                  <p class="ac-note" data-nb-note>Spuma schimbă cum sună camera ta, nu ce aude vecinul.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Ce face un perete cu sunetul?</p>
+          <div class="sn" hidden>
+            <p data-k="say">
+              Cea mai mare confuzie: <b>izolarea</b> nu e același lucru cu <b>tratarea</b>.
+            </p>
+            <p data-k="say">Izolarea = sunetul nu iese din cameră. Tratarea = sunetul sună bine în cameră.</p>
+            <p data-k="do">🎵 Pornește muzica, apoi 👂 „Ascultă ca vecinul”</p>
+            <p data-k="do">„+ Spumă”: aproape nimic. „Perete dublu + etanșare”: aproape liniște.</p>
+            <p data-k="say">Spuma nu oprește vecinii. Basul trece prin ea. Pentru izolare îți trebuie <b>masă</b>.</p>
+            <p data-k="go">→ absorbție, difuzie, reflexie</p>
+          </div>
+        </section>
+
+        <!-- ============ 6 · SUPRAFEȚELE ============ -->
+        <section class="slide ac-s" id="ac-suprafete" data-name="Absorbție și difuzie">
+          <div class="wrap ac-2col">
+            <div class="ac-side">
+              <div class="bx bx-pad ac-titlebox r" style="--i: 0">
+                <span class="sn-tag">05 · Ce face un perete</span>
+                <h2 class="sn-h">Reflectă, <em>absoarbe</em> sau împrăștie</h2>
+                <p class="sn-lede">
+                  Un perete tare <b>reflectă</b>. Un panou moale <b>absoarbe</b>. Un difuzor din lemn cu
+                  trepte <b>împrăștie</b> sunetul în multe direcții, ca să nu se adune într-un loc.
+                </p>
+              </div>
+              <div class="ac-surf-btns r" style="--i: 1" data-rm-group="Suprafața">
+                <button type="button" class="sn-btn on" data-surf="reflect" data-rm-label="🧱 Perete tare">🧱 Perete tare <span>reflectă</span></button>
+                <button type="button" class="sn-btn" data-surf="absorb" data-rm-label="🧽 Panou absorbant">🧽 Panou absorbant <span>absoarbe</span></button>
+                <button type="button" class="sn-btn" data-surf="diffuse" data-rm-label="🔷 Difuzor">🔷 Difuzor <span>împrăștie</span></button>
+              </div>
+            </div>
+            <div class="bx ac-surf r" style="--i: 1">
+              <div class="bx-head" style="--hc: var(--cyan)" data-surf-name>Perete tare<small>reflexie</small></div>
+              <canvas class="ac-surf-c" data-surf-canvas width="900" height="560"></canvas>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Ce material alegem?</p>
+          <div class="sn" hidden>
+            <p data-k="say">Un perete poate face trei lucruri cu sunetul.</p>
+            <p data-k="do">▶ Perete tare, ▶ Panou absorbant, ▶ Difuzor</p>
+            <p data-k="say">
+              Peretele tare îl <b>reflectă</b> întreg. Panoul îl <b>absoarbe</b>, îl transformă în căldură.
+              Difuzorul îl <b>împrăștie</b>: camera rămâne vie, dar fără ecou.
+            </p>
+            <p data-k="go">→ materialele</p>
+          </div>
+        </section>
+
+        <!-- ============ 7 · MATERIALELE ============ -->
+        <section class="slide ac-s" id="ac-materiale" data-name="Materialele">
+          <div class="wrap ac-2col">
+            <div class="ac-side">
+              <div class="bx bx-pad ac-titlebox r" style="--i: 0">
+                <span class="sn-tag">06 · Materiale și frecvențe</span>
+                <h2 class="sn-h">Nu orice <em>moale</em> e bun</h2>
+                <p class="sn-lede">
+                  Fiecare material „mănâncă” alte frecvențe. Spuma subțire oprește înaltele, dar
+                  <b>basul trece</b>. Pentru bas îți trebuie material gros, în colțuri.
+                </p>
+              </div>
+              <div class="ac-mats r" style="--i: 1" data-rm-group="Materiale">
+                <button type="button" class="sn-btn on" data-mat="0">Beton</button>
+                <button type="button" class="sn-btn" data-mat="1">Spumă 5 cm</button>
+                <button type="button" class="sn-btn" data-mat="2">Vată minerală 10 cm</button>
+                <button type="button" class="sn-btn" data-mat="3">Bass trap</button>
+                <button type="button" class="sn-btn" data-mat="4">Perdea groasă</button>
+                <button type="button" class="sn-btn" data-mat="5">Covor gros</button>
+              </div>
+              <button type="button" class="sn-btn main ac-listen r" style="--i: 2" data-mat-listen>▶ Ascultă ce se reflectă</button>
+            </div>
+            <div class="bx ac-chart r" style="--i: 1">
+              <div class="bx-head" style="--hc: var(--lime)"><span data-mat-name>Beton</span><small>cât absoarbe, pe frecvențe</small></div>
+              <div class="ac-bars" data-bars>
+                <div class="ac-col"><i></i><b>125</b></div>
+                <div class="ac-col"><i></i><b>250</b></div>
+                <div class="ac-col"><i></i><b>500</b></div>
+                <div class="ac-col"><i></i><b>1k</b></div>
+                <div class="ac-col"><i></i><b>2k</b></div>
+                <div class="ac-col"><i></i><b>4k</b></div>
+              </div>
+              <p class="ac-axis"><span>← bas (Hz)</span><span>valori orientative · 0 = reflectă tot, 100% = absoarbe tot</span><span>înalte →</span></p>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Hai să tratăm o cameră!</p>
+          <div class="sn" hidden>
+            <p data-k="say">Nu orice material moale e bun. Fiecare „mănâncă” alte frecvențe.</p>
+            <p data-k="do">▶ Beton, apoi Spumă 5 cm, apoi Bass trap. Poți apăsa „Ascultă ce se reflectă”.</p>
+            <p data-k="say">
+              Spuma subțire oprește doar <b>înaltele</b>. Basul trece. Pentru bas îți trebuie material
+              <b>gros</b>, pus în colțuri: bass trap.
+            </p>
+            <p data-k="go">→ tratăm o cameră</p>
+          </div>
+        </section>
+
+        <!-- ============ 8 · TRATEAZĂ CAMERA ============ -->
+        <section class="slide ac-s" id="ac-camera" data-name="Tratează camera">
+          <div class="wrap ac-treat">
+            <div class="ac-side">
+              <div class="bx bx-pad ac-titlebox r" style="--i: 0">
+                <span class="sn-tag">07 · Pe bune</span>
+                <h2 class="sn-h">Tratează <em>camera</em></h2>
+                <p class="sn-lede">O cameră de 5 × 4 m, goală. Adaugă lucruri și ascultă cum se schimbă.</p>
+              </div>
+              <div class="ac-items r" style="--i: 1" data-rm-group="Ce adaugi în cameră">
+                <button type="button" class="sn-btn" data-item="rug">🟫 Covor</button>
+                <button type="button" class="sn-btn" data-item="curtain">🪟 Perdele groase</button>
+                <button type="button" class="sn-btn" data-item="side">▮ Panouri laterale</button>
+                <button type="button" class="sn-btn" data-item="cloud">☁ Nor pe tavan</button>
+                <button type="button" class="sn-btn" data-item="traps">◣ Bass traps în colțuri</button>
+                <button type="button" class="sn-btn" data-item="diff">🔷 Difuzor pe spate</button>
+                <button type="button" class="sn-btn" data-item="sofa">🛋 Canapea</button>
+                <button type="button" class="sn-btn" data-item="books">📚 Bibliotecă</button>
+              </div>
+              <div class="sn-btns r" style="--i: 2" data-rm-group="Ascultă camera">
+                <button type="button" class="sn-btn big main" data-treat-clap>👏 Ascultă camera</button>
+                <button type="button" class="sn-btn" data-treat-reset>↺ Golește</button>
+              </div>
+            </div>
+            <div class="bx ac-room-box r" style="--i: 1">
+              <div class="bx-head" style="--hc: var(--orange)">Camera ta<small>văzută de sus</small></div>
+              <div class="ac-room-in">
+                <svg class="ac-floor" viewBox="0 0 500 400" data-floor aria-label="Planul camerei">
+                  <rect class="fl-room" x="20" y="20" width="460" height="360" />
+                  <rect class="fl-it fl-rug" data-it="rug" x="150" y="120" width="200" height="170" />
+                  <rect class="fl-it fl-curtain" data-it="curtain" x="140" y="20" width="220" height="16" />
+                  <rect class="fl-it fl-side" data-it="side" x="20" y="150" width="14" height="110" />
+                  <rect class="fl-it fl-side" data-it="side" x="466" y="150" width="14" height="110" />
+                  <rect class="fl-it fl-cloud" data-it="cloud" x="190" y="150" width="120" height="90" />
+                  <path class="fl-it fl-trap" data-it="traps" d="M20 20 h50 l-50 50z M480 20 h-50 l50 50z M20 380 h50 l-50 -50z M480 380 h-50 l50 -50z" />
+                  <rect class="fl-it fl-diff" data-it="diff" x="170" y="364" width="160" height="16" />
+                  <rect class="fl-it fl-sofa" data-it="sofa" x="185" y="300" width="130" height="44" rx="10" />
+                  <rect class="fl-it fl-books" data-it="books" x="20" y="60" width="16" height="70" />
+                  <rect class="fl-desk" x="200" y="52" width="100" height="34" />
+                  <rect class="fl-spk" x="176" y="44" width="20" height="20" />
+                  <rect class="fl-spk" x="304" y="44" width="20" height="20" />
+                  <circle class="fl-you" cx="250" cy="118" r="13" />
+                </svg>
+                <div class="ac-rt">
+                  <div class="rt-big">
+                    <span class="bx-label">RT60 · voce</span>
+                    <b data-rt-mid>1,96</b><small>s</small>
+                  </div>
+                  <div class="rt-bar"><i data-rt-bar></i><span class="rt-zone" title="ținta pentru voce"></span></div>
+                  <div class="rt-low">
+                    <span class="bx-label">RT60 · bas</span>
+                    <b data-rt-low>1,96 s</b>
+                  </div>
+                  <p class="rt-verdict" data-rt-verdict>Sună ca o sală goală</p>
+                  <p class="rt-f">Sabine: RT60 = 0,161 × V ÷ A</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Și dacă n-ai bani de panouri?</p>
+          <div class="sn" hidden>
+            <p data-k="say">Hai să tratăm o cameră pe loc. E goală: aproape <b>două secunde</b> de ecou.</p>
+            <p data-k="do">👏 „Ascultă camera” goală</p>
+            <p data-k="do">Adaugă pe rând: Covor, Perdele, Panouri laterale, Bass traps. 👏 după fiecare.</p>
+            <p data-k="say">
+              Pentru voce vrem cam <b>0,3–0,5 secunde</b>. Vedeți că basul rămâne lung până punem
+              bass traps în colțuri.
+            </p>
+            <p data-k="do">↺ Golește, dacă vrei s-o iei de la capăt</p>
+            <p data-k="go">→ pe buget de student</p>
+          </div>
+        </section>
+
+        <!-- ============ 9 · PE BUGET ============ -->
+        <section class="slide ac-s" id="ac-buget" data-name="Pe buget de student">
+          <div class="wrap ac-2col">
+            <div class="ac-side">
+              <div class="bx bx-pad ac-titlebox r" style="--i: 0">
+                <span class="sn-tag">08 · Fără bani</span>
+                <h2 class="sn-h">Pe buget de <em>student</em></h2>
+                <p class="sn-lede">Ai deja acasă jumătate din „studio”. Totul moale și gros ajută.</p>
+              </div>
+              <div class="ac-diy r" style="--i: 1">
+                <span><b>🛏</b>Plapuma: „cort” pentru voce</span>
+                <span><b>👕</b>Dulapul cu haine: cel mai bun absorbant</span>
+                <span><b>📚</b>Raftul cu cărți: difuzor gratis</span>
+                <span><b>🛋</b>Canapeaua și pernele</span>
+                <span><b>🟫</b>Covorul, sub tine și microfon</span>
+                <span><b>🪟</b>Perdelele groase, trase</span>
+              </div>
+            </div>
+            <div class="bx ac-mic r" style="--i: 1">
+              <div class="bx-head" style="--hc: #b6a4ff">Vocea ta<small>test cu microfonul laptopului</small></div>
+              <div class="ac-mic-b">
+                <p class="ac-mic-say sn-cond" data-mic-status>Spune ceva timp de 3 secunde</p>
+                <div class="sn-btns" data-rm-group="Microfon">
+                  <button type="button" class="sn-btn main" data-mic-rec>🎙 Înregistrează 3 s</button>
+                </div>
+                <div class="ac-mic-play" data-rm-group="Ascultă vocea">
+                  <button type="button" class="sn-btn" data-mic-play="dry" disabled>▶ Cum ai vorbit</button>
+                  <button type="button" class="sn-btn" data-mic-play="empty" disabled>▶ În cameră goală</button>
+                  <button type="button" class="sn-btn" data-mic-play="blanket" disabled>▶ Sub plapumă</button>
+                </div>
+                <canvas class="ac-scope ac-scope-s" data-scope width="900" height="160"></canvas>
+              </div>
+            </div>
+          </div>
+          <p class="sn-next" aria-label="Întrebarea pentru slide-ul următor"><i>?</i>Ce luăm cu noi?</p>
+          <div class="sn" hidden>
+            <p data-k="say">Nu trebuie să cumpărați panouri. Jumătate din „studio” e deja la voi acasă.</p>
+            <p data-k="say">
+              Cea mai bună cabină de voce gratuită: <b>dulapul cu haine</b> sau o <b>plapumă</b> peste cap.
+            </p>
+            <p data-k="do">🎙 Înregistrează 3 s (prima dată browserul cere voie la microfon: „Permite” pe laptop)</p>
+            <p data-k="do">▶ „În cameră goală”, apoi ▶ „Sub plapumă”</p>
+            <p data-k="go">→ concluzia</p>
+          </div>
+        </section>
+
+        <!-- ============ 10 · CONCLUZIA + MULȚUMESC ============ -->
+        <section class="slide ac-s sn-final" id="ac-final" data-name="Concluzia">
+          <div class="wrap">
+            <div class="ac-end">
+              <div class="bx ac-hello ac-bye r" style="--i: 0">
+                <span class="sn-tag">09 · Pe scurt</span>
+                <h2 class="ac-hey">Mulțumesc!</h2>
+                <ol class="ac-rules">
+                  <li><b>Izolarea ≠ tratarea.</b> Spuma nu oprește vecinii.</li>
+                  <li><b>Începe cu reflexiile</b> din lateral și cu <b>colțurile</b> (basul).</li>
+                  <li><b>Testul gratuit:</b> bate din palme și ascultă coada.</li>
+                </ol>
+                <div class="actions">
+                  <a class="sn-btn main" id="sn-pdf" href="tratarea-acustica.pdf" download>⤓ Descarcă PDF</a>
+                  <button type="button" class="sn-btn" id="sn-share" data-rm="off">Copiază linkul</button>
+                  <button type="button" class="sn-btn" id="sn-again">↺ De la început</button>
+                </div>
+                <p class="toast" id="sn-toast" role="status"></p>
+              </div>
+              <div class="bx ac-final-art r" style="--i: 1" aria-hidden="true">
+                <div class="ac-foam"></div>
+                <pre class="ac-code"><span class="c-k">&gt; const</span> camera = {
+  rt60: <span class="c-s" data-code-rt2>'0.45 s'</span>,
+  ecou: <span class="c-s">'nu'</span>,
+  bas: <span class="c-s">'controlat'</span>,
+  tratată: <span class="c-b">true</span>
+}</pre>
+              </div>
+            </div>
+            <div class="sn-credits r" style="--i: 2">
+              <div>Prezintă<b>Sorin Arseni Hodoroja</b></div>
+              <div>Materia<b>Bazele sunetului</b></div>
+              <div>Specialitatea<b>Producție Multimedia, Anul I</b></div>
+              <div>Surse<b>W. C. Sabine (1900) · F. A. Everest &amp; K. C. Pohlmann, Master Handbook of Acoustics</b></div>
+            </div>
+          </div>
+          <div class="sn" hidden>
+            <p data-k="say">Trei lucruri de luat acasă.</p>
+            <p data-k="say">Unu: <b>izolarea nu e tratare</b>. Spuma nu oprește vecinii.</p>
+            <p data-k="say">Doi: începeți cu <b>reflexiile din lateral</b> și cu <b>colțurile</b>, pentru bas.</p>
+            <p data-k="say">Trei: cel mai simplu test e gratuit: <b>bateți din palme</b> și ascultați.</p>
+            <p data-k="say">Mulțumesc pentru atenție!</p>
+            <p>prezentarea se poate descărca în PDF de aici</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/base.js"></script>
+    <script src="js/sunet-audio.js"></script>
+    <script src="js/sunet.js"></script>
+    <script src="js/acustica.js"></script>
+    <script src="js/remote-host.js"></script>
+  </body>
+</html>
