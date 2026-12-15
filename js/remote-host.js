@@ -188,6 +188,8 @@
 
   // ---- slide-ul curent și comenzile ----
   function current() {
+    // prezentările pe o scenă fixă (fără scroll) spun singure la ce slide sunt
+    if (window.SRNCurrent) return window.SRNCurrent();
     var best = 0,
       bi = 0;
     slides.forEach(function (s, j) {
@@ -208,6 +210,7 @@
   }
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
+    if (window.SRNGo) return window.SRNGo(i);
     target = i;
     targetAt = Date.now();
     slides[i].scrollIntoView({ behavior: "smooth" });

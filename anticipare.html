@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ro" class="in-project an">
+<html lang="ro" class="an">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -10,56 +10,37 @@
     />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/anticipare.css" />
     <link rel="stylesheet" href="css/remote.css" />
   </head>
   <body>
-    <div class="project an-deck" id="p-an" data-warn="960" data-late="1080">
-      <header class="an-bar">
-        <a class="an-me" href="index.html" id="an-home" title="Înapoi la proiecte">
-          <i aria-hidden="true">S</i><span>Sorin Arseni Hodoroja</span>
-        </a>
-        <nav class="an-prog" id="an-prog" aria-label="Slide-uri"></nav>
-        <div class="an-right">
-          <button type="button" class="an-tc" id="sn-rec" title="Click: cronometrul pornește de la zero">
-            <i aria-hidden="true"></i><span id="sn-tc">00:00</span>
-          </button>
-          <span class="an-count" id="an-count">01 / 16</span>
-        </div>
-      </header>
-      <div class="an-blank" id="an-blank" hidden></div>
-
-      <main>
-        <!-- ================= 1: TITLU ================= -->
-        <section class="slide" id="an-titlu" data-name="Titlu">
-          <div class="wrap an-hero">
-            <div class="an-hero-txt">
-              <div class="an-kicks r" style="--i: 0">
-                <span class="kick"><i style="--c: var(--y)"></i>Sesiune LTTi</span>
-                <span class="kick"><i style="--c: var(--b)"></i>AIESEC în Chișinău</span>
-              </div>
-              <h1 class="an-h1 r" style="--i: 1">
-                Creativitatea în <span class="mk">era anticipării</span>
-              </h1>
-              <p class="an-lede r" style="--i: 2">Cum construiești un startup când nu există încă cererea.</p>
-              <div class="an-by r" style="--i: 3">
-                <i aria-hidden="true">SA</i>
-                <span><b>Sorin Arseni Hodoroja</b>Producție Multimedia, USM</span>
-              </div>
-            </div>
-            <div class="an-fan r" style="--i: 2" aria-hidden="true">
-              <div class="fc" style="--c: var(--o); --k: 0"><em>🏭</em><b>1900</b></div>
-              <div class="fc" style="--c: var(--b); --k: 1"><em>🚚</em><b>1960</b></div>
-              <div class="fc" style="--c: var(--l); --k: 2"><em>💾</em><b>1990</b></div>
-              <div class="fc" style="--c: var(--g); --k: 3"><em>🎯</em><b>2010</b></div>
-              <div class="fc" style="--c: var(--y); --k: 4"><em>🔮</em><b>2025+</b></div>
-              <span class="blob" style="--c: var(--y); --px: 6%; --py: 6%; --r: -8deg">curaj</span>
-              <span class="blob" style="--c: var(--g); --px: 70%; --py: 0%; --r: 7deg">experiment</span>
-              <span class="blob" style="--c: var(--l); --px: 58%; --py: 88%; --r: -5deg">creativitate</span>
-              <svg class="spk" style="--px: 92%; --py: 30%" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" /></svg>
-            </div>
+    <div class="project" id="p-an" data-warn="960" data-late="1080">
+      <div class="stage" id="stage">
+        <!-- bara de sus -->
+        <header class="hud">
+          <a class="hud-me" href="index.html" title="Înapoi la proiecte"><i></i>Sorin Arseni Hodoroja</a>
+          <span class="hud-sec" id="hud-sec">Creativitatea în era anticipării</span>
+          <div class="hud-r">
+            <button type="button" class="hud-tc" id="sn-rec" title="Click: cronometrul pornește de la zero"><i></i><span id="sn-tc">00:00</span></button>
+            <span class="hud-n" id="hud-n">01/16</span>
           </div>
+        </header>
+        <div class="hud-bar"><i id="hud-bar"></i></div>
+
+        <!-- ============ 1: TITLU ============ -->
+        <section class="slide" id="an-titlu" data-name="Titlu" data-sec="Sesiune LTTi">
+          <p class="lbl t-lbl">Sesiune LTTi / AIESEC în Chișinău</p>
+          <h1 class="t-h" data-split>Creativitatea în era <em class="ser or">anticipării</em></h1>
+          <p class="t-sub" data-words>Cum construiești un startup când nu există încă cererea.</p>
+          <div class="t-fan">
+            <div class="acard" data-era="0" data-flip-id="c0"></div>
+            <div class="acard" data-era="1" data-flip-id="c1"></div>
+            <div class="acard" data-era="2" data-flip-id="c2"></div>
+            <div class="acard" data-era="3" data-flip-id="c3"></div>
+            <div class="acard" data-era="4" data-flip-id="c4"></div>
+          </div>
+          <div class="cur" data-cur="Sorin" style="--cc: var(--or)"></div>
+          <div class="cur" data-cur="voi" style="--cc: var(--li)"></div>
           <div class="sn" hidden>
             <p data-k="do">Ecran complet: apasă <b>F</b> (sau butonul de start de pe clicker)</p>
             <p data-k="say">Bună dimineața! Mă numesc <b>Sorin</b>. Înainte de orice, am o întrebare pentru voi.</p>
@@ -67,80 +48,88 @@
           </div>
         </section>
 
-        <!-- ================= 2: ULTIMA CHESTIE NEBUNĂ ================= -->
-        <section class="slide" id="an-nebun" data-name="Ultima chestie nebună">
-          <div class="wrap an-split">
-            <div class="an-col">
-              <span class="kick r" style="--i: 0"><i style="--c: var(--o)"></i>Spargem gheața</span>
-              <h2 class="an-h2 r" style="--i: 1">Care a fost <span class="mk">ultima chestie nebună</span> pe care ați făcut-o?</h2>
-              <p class="an-lede r" style="--i: 2">Povestiți pe scurt. Câte un curajos din fiecare coloană.</p>
-              <div class="an-cols r" style="--i: 3">
-                <span class="side">👈 Coloana stângă</span><span class="side">Coloana dreaptă 👉</span>
-              </div>
-            </div>
-            <figure class="meme r" style="--i: 2; --rot: 3deg; --mc: var(--o)" data-gif="img/meme/nebun" data-emo="🤪">
-              <figcaption class="mt">Eu, înainte de o idee nebună:</figcaption>
-              <figcaption class="mb">„Ce poate să meargă prost?”</figcaption>
-            </figure>
+        <!-- ============ 2: ULTIMA CHESTIE NEBUNĂ ============ -->
+        <section class="slide" id="an-nebun" data-name="Ultima chestie nebună" data-sec="Spargem gheața" data-steps="1">
+          <p class="lbl n-lbl">(01) Spargem gheața</p>
+          <h2 class="n-h" data-split>Care a fost ultima chestie <em class="ser or n-word">nebună</em> pe care ați făcut-o?</h2>
+          <svg class="scrib" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M24 78C34 30 160 14 262 20C358 26 392 52 380 86C366 124 220 132 120 124C46 118 8 96 30 62C52 30 130 22 190 22" /></svg>
+          <div class="ring">
+            <i class="gb" data-gif="ring1" style="--fc: var(--ye); --x: 96px; --y: 196px; --s: 210px; --r: -6deg"></i>
+            <i class="gb" data-gif="ring2" style="--fc: var(--bl); --x: 1630px; --y: 180px; --s: 220px; --r: 5deg"></i>
+            <i class="gb" data-gif="ring3" style="--fc: var(--gr); --x: 40px; --y: 520px; --s: 160px; --r: 4deg"></i>
+            <i class="gb" data-gif="ring4" style="--fc: var(--li); --x: 290px; --y: 730px; --s: 200px; --r: -4deg"></i>
+            <i class="gb" data-gif="ring5" style="--fc: var(--or); --x: 1740px; --y: 470px; --s: 150px; --r: 6deg"></i>
+            <i class="gb" data-gif="ring6" style="--fc: var(--ye); --x: 1530px; --y: 700px; --s: 190px; --r: -5deg"></i>
           </div>
-          <div class="an-ava" aria-hidden="true">
-            <i style="--c: var(--y); --px: 4%; --py: 78%">🪂</i>
-            <i style="--c: var(--b); --px: 46%; --py: 86%">🎤</i>
-            <i style="--c: var(--g); --px: 94%; --py: 14%">🛹</i>
-            <i style="--c: var(--l); --px: 52%; --py: 8%">✈️</i>
+          <div class="n-cols">
+            <span class="pill">← coloana stângă</span>
+            <span class="pill">coloana dreaptă →</span>
           </div>
+          <div class="cur" data-cur="coloana stângă" style="--cc: var(--li)"></div>
+          <div class="cur" data-cur="coloana dreaptă" style="--cc: var(--ye)"></div>
+          <figure class="meme" data-step="1" data-gif="nebun" style="--mc: var(--or); --r: 7deg">
+            <figcaption class="mt">Eu, înainte de o idee nebună:</figcaption>
+            <figcaption class="mb">„Ce poate să meargă prost?”</figcaption>
+          </figure>
           <p class="sn-next" hidden>Care a fost ultima chestie nebună pe care ați făcut-o?</p>
           <div class="sn" hidden>
             <p data-k="say">„Care a fost <b>ultima chestie nebună</b> pe care ați făcut-o și puteți să povestiți succint despre ea?”</p>
             <p data-k="do">Invită 2–3 oameni, din ambele coloane. Mulțumește-le pentru curaj după fiecare poveste.</p>
+            <p data-k="do">▶ Click (după prima poveste): apare meme-ul</p>
             <p data-k="say">„Respect! Asta a cerut curaj: ați povestit fără să știți unde duce discuția.”</p>
             <p data-k="go">⏱ până la 03:30 → slide-ul despre tine</p>
           </div>
         </section>
 
-        <!-- ================= 3: DESPRE MINE ================= -->
-        <section class="slide" id="an-eu" data-name="Despre mine">
-          <div class="wrap an-split">
-            <div class="an-col">
-              <span class="kick r" style="--i: 0"><i style="--c: var(--b)"></i>Pe scurt despre mine</span>
-              <h2 class="an-h2 r" style="--i: 1">Salut, sunt <span class="mk">Sorin</span>.</h2>
-              <ul class="an-facts">
-                <li class="r" style="--i: 2"><em>🎬</em><span><b>Student la Producție Multimedia</b>USM, Facultatea de Jurnalism și Științe ale Comunicării</span></li>
-                <li class="r" style="--i: 3"><em>🚀</em><span><b>Două startup-uri în industria creativă</b>lansate cu susținerea universității</span></li>
-                <li class="r" style="--i: 4"><em>🌐</em><span><b>Prezentarea asta e chiar pe site-ul meu</b>university.sorinarseni.com</span></li>
-              </ul>
+        <!-- ============ 3: DESPRE MINE ============ -->
+        <section class="slide" id="an-eu" data-name="Despre mine" data-sec="Despre mine" data-steps="1">
+          <p class="lbl e-lbl">(02) Pe scurt despre mine</p>
+          <h2 class="e-h" data-split>Salut, sunt <span class="or">Sorin.</span></h2>
+          <ol class="e-rows">
+            <li><span class="num">(01)</span><b>Student la Producție Multimedia</b><small>USM, Facultatea de Jurnalism și Științe ale Comunicării</small></li>
+            <li><span class="num">(02)</span><b>Două startup-uri în industria creativă</b><small>lansate cu susținerea universității</small></li>
+            <li><span class="num">(03)</span><b>Prezentarea asta e chiar pe site-ul meu</b><small>făcut de la zero, de mine</small></li>
+          </ol>
+          <div class="brw">
+            <div class="brw-top"><i></i><i></i><i></i><span class="brw-url"><b id="brw-url"></b><em class="caret"></em></span></div>
+            <div class="brw-page">
+              <p class="brw-h">Proiecte<span>/ 11</span></p>
+              <div class="brw-grid">
+                <span style="--c: var(--or)"></span><span style="--c: var(--bl)"></span><span style="--c: var(--li)"></span>
+                <span style="--c: var(--gr)"></span><span style="--c: var(--ye)"></span><span style="--c: var(--ink)"></span>
+                <span style="--c: var(--li)"></span><span style="--c: var(--or)"></span><span style="--c: var(--bl)"></span>
+              </div>
             </div>
-            <figure class="meme r" style="--i: 3; --rot: -3deg; --mc: var(--b)" data-gif="img/meme/eu" data-emo="👨‍💻">
-              <figcaption class="mt">Eu la 3 noaptea:</figcaption>
-              <figcaption class="mb">„Încă un slide și mă culc”</figcaption>
-            </figure>
           </div>
+          <div class="cur" data-cur="Sorin" style="--cc: var(--or)"></div>
+          <figure class="meme" data-step="1" data-gif="eu" style="--mc: var(--bl); --r: -6deg">
+            <figcaption class="mt">Eu la 3 noaptea:</figcaption>
+            <figcaption class="mb">„Încă un slide și mă culc”</figcaption>
+          </figure>
           <div class="sn" hidden>
             <p data-k="say">Leagă de poveștile lor: „Și eu am făcut ceva nebunesc anul ăsta.”</p>
             <p data-k="say">Sunt student la <b>Producție Multimedia</b> la USM. Universitatea m-a înaintat să lansez <b>două startup-uri</b> în industria creativă.</p>
             <p data-k="say">Și prezentarea pe care o vedeți acum e chiar pe <b>site-ul meu</b>, university.sorinarseni.com.</p>
+            <p data-k="do">▶ Click: meme-ul „la 3 noaptea”</p>
             <p data-k="do">Nu spune „sunt o persoană creativă”: lasă faptele să vorbească.</p>
             <p data-k="go">⏱ până la 06:00 → cele 5 ere</p>
           </div>
         </section>
 
-        <!-- ================= 4: 5 ERE ================= -->
-        <section class="slide" id="an-ere" data-name="Cele 5 ere economice">
-          <div class="wrap">
-            <span class="kick r" style="--i: 0"><i style="--c: var(--g)"></i>Un joc de 6 minute</span>
-            <h2 class="an-h2 an-wide r" style="--i: 1">5 ere. 125 de ani. O singură întrebare: <span class="mk">cine câștigă?</span></h2>
-            <ol class="an-eras r" style="--i: 2">
-              <li style="--c: var(--o)"><b>1900</b><span>?</span></li>
-              <li style="--c: var(--b)"><b>1960</b><span>?</span></li>
-              <li style="--c: var(--l)"><b>1990</b><span>?</span></li>
-              <li style="--c: var(--g)"><b>2010</b><span>?</span></li>
-              <li style="--c: var(--y)"><b>2025+</b><span>?</span></li>
-            </ol>
-            <div class="an-rules r" style="--i: 3">
-              <span><em>1</em>Eu pun o întrebare</span>
-              <span><em>2</em>Voi ghiciți</span>
-              <span><em>3</em>Abia apoi vă arăt răspunsul</span>
-            </div>
+        <!-- ============ 4: CELE 5 ERE ============ -->
+        <section class="slide" id="an-ere" data-name="Cele 5 ere economice" data-sec="Cele 5 ere economice">
+          <p class="lbl r-lbl">(03) Un joc de 6 minute</p>
+          <h2 class="r-h" data-split>5 ere. 125 de ani.<br />O singură întrebare: <span class="or">cine câștigă?</span></h2>
+          <div class="r-line"><svg viewBox="0 0 1680 40" preserveAspectRatio="none"><path d="M0 20 H1680" /></svg></div>
+          <div class="r-cards">
+            <div class="r-slot"><div class="acard back" data-era="0" data-flip-id="c0"></div><b>1900</b></div>
+            <div class="r-slot"><div class="acard back" data-era="1" data-flip-id="c1"></div><b>1960</b></div>
+            <div class="r-slot"><div class="acard back" data-era="2" data-flip-id="c2"></div><b>1990</b></div>
+            <div class="r-slot"><div class="acard back" data-era="3" data-flip-id="c3"></div><b>2010</b></div>
+            <div class="r-slot"><div class="acard back" data-era="4" data-flip-id="c4"></div><b>2025+</b></div>
+          </div>
+          <div class="r-rules">
+            <span><i>1</i>eu pun o întrebare</span><span><i>2</i>voi ghiciți</span><span><i>3</i>abia apoi vă arăt</span>
           </div>
           <div class="sn" hidden>
             <p data-k="say">Vă propun un joc. Trecem prin <b>5 ere economice</b>, din 1900 până azi.</p>
@@ -149,208 +138,94 @@
           </div>
         </section>
 
-        <!-- ================= 5–9: ERELE ================= -->
-        <section class="slide an-era" id="an-era1" data-name="1900–1960: Era producției" data-era="0" style="--c: var(--o)">
-          <div class="wrap">
-            <ol class="an-tl r" style="--i: 0" aria-hidden="true"></ol>
-            <div class="an-split an-era-in">
-              <div class="an-col">
-                <p class="yrs r" style="--i: 1">1900<i>–</i>1960</p>
-                <div class="ask r" style="--i: 2">
-                  <span class="side">👈 Răspunde coloana stângă</span>
-                  <p>„Ne întoarcem în 1900. Dacă ai o fabrică și vrei să câștigi piața, care e <b>singurul lucru</b> care contează cu adevărat?”</p>
-                </div>
-                <div class="ans" data-step="1">
-                  <span class="ans-k">Era producției</span>
-                  <p>Câștigau cei care aveau <b>capacități mari de producție</b>.</p>
-                </div>
-              </div>
-              <div class="flip" data-step="1" style="--rot: 3deg">
-                <div class="flip-in">
-                  <div class="flip-f"><em>🏭</em><b>?</b><span>Ghiciți, apoi arăt</span></div>
-                  <figure class="meme flip-b" style="--mc: var(--o)" data-gif="img/meme/era1" data-emo="🏭">
-                    <figcaption class="mt">„Orice culoare vrei</figcaption>
-                    <figcaption class="mb">atâta timp cât e neagră”</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- ============ 5–9: ERELE ============ -->
+        <section class="slide era" id="an-era1" data-name="1900–1960: Era producției" data-sec="Era 1 din 5" data-era="0" data-steps="1"
+          data-q="„Ne întoarcem în 1900. Dacă ai o fabrică și vrei să câștigi piața, care e singurul lucru care contează cu adevărat?”"
+          data-a="Câștigau cei care aveau [capacități mari de producție]." data-who="coloana stângă" data-meme="era1"
+          data-mt="„Orice culoare vrei," data-mb="atâta timp cât e neagră”">
           <p class="sn-next" hidden>Dacă ai o fabrică în 1900, care e singurul lucru care contează?</p>
           <div class="sn" hidden>
             <p data-k="say">„Ne întoarcem în 1900. Dacă ai o fabrică și vrei să câștigi piața atunci, care crezi că este <b>singurul lucru</b> care contează cu adevărat?”</p>
             <p data-k="do">Întreabă coloana <b>stângă</b>. Ascultă 1–2 răspunsuri.</p>
-            <p data-k="do">▶ Click: apare răspunsul</p>
+            <p data-k="do">▶ Click: cardul se întoarce, apare răspunsul</p>
             <p data-k="say">Câștigau cei care aveau <b>capacități mari de producție</b>. Cine producea mai mult și mai ieftin, lua piața.</p>
             <p data-k="go">→ era 2 (coloana dreaptă)</p>
           </div>
         </section>
 
-        <section class="slide an-era" id="an-era2" data-name="1960–1990: Era distribuției" data-era="1" style="--c: var(--b)">
-          <div class="wrap">
-            <ol class="an-tl r" style="--i: 0" aria-hidden="true"></ol>
-            <div class="an-split an-era-in">
-              <div class="an-col">
-                <p class="yrs r" style="--i: 1">1960<i>–</i>1990</p>
-                <div class="ask r" style="--i: 2">
-                  <span class="side">Răspunde coloana dreaptă 👉</span>
-                  <p>„Acum toată lumea știe să producă. Ce face diferența între un produs care rămâne <b>în depozit</b> și unul care ajunge <b>în toată lumea</b>?”</p>
-                </div>
-                <div class="ans" data-step="1">
-                  <span class="ans-k">Era distribuției</span>
-                  <p>Câștigau cei care aveau <b>capacități de distribuție</b>.</p>
-                </div>
-              </div>
-              <div class="flip" data-step="1" style="--rot: -3deg">
-                <div class="flip-in">
-                  <div class="flip-f"><em>🚚</em><b>?</b><span>Ghiciți, apoi arăt</span></div>
-                  <figure class="meme flip-b" style="--mc: var(--b)" data-gif="img/meme/era2" data-emo="🚚">
-                    <figcaption class="mt">Când ai cel mai bun produs</figcaption>
-                    <figcaption class="mb">dar nu ajunge nici până la Orhei</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section class="slide era" id="an-era2" data-name="1960–1990: Era distribuției" data-sec="Era 2 din 5" data-era="1" data-steps="1"
+          data-q="„Acum toată lumea știe să producă. Ce face diferența între un produs care rămâne în depozit și unul care ajunge în toată lumea?”"
+          data-a="Câștigau cei care aveau [capacități de distribuție]." data-who="coloana dreaptă" data-meme="era2"
+          data-mt="Cel mai bun produs din lume" data-mb="dar nu ajunge nici până la Orhei">
           <p class="sn-next" hidden>Ce face diferența între un produs din depozit și unul care ajunge în toată lumea?</p>
           <div class="sn" hidden>
             <p data-k="say">„Acum toată lumea știe să producă. Ce face diferența între un produs care rămâne <b>în depozit</b> și unul care ajunge <b>în toată lumea</b>?”</p>
             <p data-k="do">Întreabă coloana <b>dreaptă</b>.</p>
-            <p data-k="do">▶ Click: apare răspunsul</p>
+            <p data-k="do">▶ Click: cardul se întoarce, apare răspunsul</p>
             <p data-k="say">Câștigau cei care aveau <b>capacități de distribuție</b>: magazine, transport, rafturi.</p>
             <p data-k="go">→ era 3 (coloana stângă)</p>
           </div>
         </section>
 
-        <section class="slide an-era" id="an-era3" data-name="1990–2010: Era informației" data-era="2" style="--c: var(--l)">
-          <div class="wrap">
-            <ol class="an-tl r" style="--i: 0" aria-hidden="true"></ol>
-            <div class="an-split an-era-in">
-              <div class="an-col">
-                <p class="yrs r" style="--i: 1">1990<i>–</i>2010</p>
-                <div class="ask r" style="--i: 2">
-                  <span class="side">👈 Răspunde coloana stângă</span>
-                  <p>„Apare internetul, lumea se conectează. Cum credeți că se numește perioada asta și <b>cine avea puterea</b> atunci?”</p>
-                </div>
-                <div class="ans" data-step="1">
-                  <span class="ans-k">Era informației</span>
-                  <p>Câștigau cei care aveau <b>mai multă informație</b> decât alții.</p>
-                </div>
-              </div>
-              <div class="flip" data-step="1" style="--rot: 3deg">
-                <div class="flip-in">
-                  <div class="flip-f"><em>💾</em><b>?</b><span>Ghiciți, apoi arăt</span></div>
-                  <figure class="meme flip-b" style="--mc: var(--l)" data-gif="img/meme/era3" data-emo="💾">
-                    <figcaption class="mt">1999: „Ai email?”</figcaption>
-                    <figcaption class="mb">„Da, am și dial-up. Sunt bogat.”</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section class="slide era" id="an-era3" data-name="1990–2010: Era informației" data-sec="Era 3 din 5" data-era="2" data-steps="1"
+          data-q="„Apare internetul, lumea se conectează. Cum credeți că se numește perioada asta și cine avea puterea atunci?”"
+          data-a="Câștigau cei care aveau [mai multă informație] decât alții." data-who="coloana stângă" data-meme="era3"
+          data-mt="1999: „Ai email?”" data-mb="„Da, am și dial-up. Sunt bogat.”">
           <p class="sn-next" hidden>Cum se numește perioada 1990–2010 și cine avea puterea?</p>
           <div class="sn" hidden>
             <p data-k="say">„Apare internetul, lumea se conectează. Cum credeți că se numește perioada <b>1990–2010</b> și cine avea puterea atunci?”</p>
             <p data-k="do">Întreabă coloana <b>stângă</b>.</p>
-            <p data-k="do">▶ Click: apare răspunsul</p>
+            <p data-k="do">▶ Click: cardul se întoarce, apare răspunsul</p>
             <p data-k="say">Câștigau cei care posedau <b>mai multă informație</b> decât alții.</p>
             <p data-k="go">→ era 4 (coloana dreaptă)</p>
           </div>
         </section>
 
-        <section class="slide an-era" id="an-era4" data-name="2010–2025: Era consumatorului" data-era="3" style="--c: var(--g)">
-          <div class="wrap">
-            <ol class="an-tl r" style="--i: 0" aria-hidden="true"></ol>
-            <div class="an-split an-era-in">
-              <div class="an-col">
-                <p class="yrs r" style="--i: 1">2010<i>–</i>2025</p>
-                <div class="ask r" style="--i: 2">
-                  <span class="side">Răspunde coloana dreaptă 👉</span>
-                  <p>„Azi informația e la un click distanță pentru oricine. În ultimii 15 ani, <b>în jurul cui</b> s-au învârtit toate brandurile ca să supraviețuiască?”</p>
-                </div>
-                <div class="ans" data-step="1">
-                  <span class="ans-k">Era consumatorului</span>
-                  <p>Câștigau cei care <b>cunoșteau mai bine consumatorul</b>.</p>
-                </div>
-              </div>
-              <div class="flip" data-step="1" style="--rot: -3deg">
-                <div class="flip-in">
-                  <div class="flip-f"><em>🎯</em><b>?</b><span>Ghiciți, apoi arăt</span></div>
-                  <figure class="meme flip-b" style="--mc: var(--g)" data-gif="img/meme/era4" data-emo="👀">
-                    <figcaption class="mt">Algoritmul, la 2 minute după ce ai vorbit de adidași:</figcaption>
-                    <figcaption class="mb">„Ce zici de niște adidași?”</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section class="slide era" id="an-era4" data-name="2010–2025: Era consumatorului" data-sec="Era 4 din 5" data-era="3" data-steps="1"
+          data-q="„Azi informația e la un click distanță pentru oricine. În ultimii 15 ani, în jurul cui s-au învârtit toate brandurile ca să supraviețuiască?”"
+          data-a="Câștigau cei care [cunoșteau mai bine consumatorul]." data-who="coloana dreaptă" data-meme="era4"
+          data-mt="Tu: vorbești o dată de adidași" data-mb="Algoritmul: „Ce zici de niște adidași?”">
           <p class="sn-next" hidden>În jurul cui s-au învârtit toate brandurile în ultimii 15 ani?</p>
           <div class="sn" hidden>
             <p data-k="say">„Azi informația e la un click distanță pentru oricine. În ultimii 15 ani, <b>în jurul cui</b> s-au învârtit toate brandurile ca să supraviețuiască?”</p>
             <p data-k="do">Întreabă coloana <b>dreaptă</b>.</p>
-            <p data-k="do">▶ Click: apare răspunsul</p>
+            <p data-k="do">▶ Click: cardul se întoarce, apare răspunsul</p>
             <p data-k="say">Câștigau cei care <b>cunoșteau mai bine consumatorul</b>: sondaje, date, recenzii, algoritmi.</p>
             <p data-k="go">→ era 5 (coloana stângă)</p>
           </div>
         </section>
 
-        <section class="slide an-era" id="an-era5" data-name="2025+: Era anticipării" data-era="4" style="--c: var(--y)">
-          <div class="wrap">
-            <ol class="an-tl r" style="--i: 0" aria-hidden="true"></ol>
-            <div class="an-split an-era-in">
-              <div class="an-col">
-                <p class="yrs r" style="--i: 1">2025<i>+</i></p>
-                <div class="ask r" style="--i: 2">
-                  <span class="side">👈 Răspunde coloana stângă</span>
-                  <p>„Și ajungem la prezent. Dacă toți produc, distribuie, au informația și își studiază clientul, <b>ce mai rămâne de făcut</b> ca să fii primul?”</p>
-                </div>
-                <div class="ans" data-step="1">
-                  <span class="ans-k">Era anticipării</span>
-                  <p>Vor câștiga cei care știu <b>ce își dorește clientul înainte ca el să-și dea seama</b>.</p>
-                </div>
-              </div>
-              <div class="flip" data-step="1" style="--rot: 3deg">
-                <div class="flip-in">
-                  <div class="flip-f"><em>🔮</em><b>?</b><span>Ghiciți, apoi arăt</span></div>
-                  <figure class="meme flip-b" style="--mc: var(--y)" data-gif="img/meme/era5" data-emo="🔮">
-                    <figcaption class="mt">Clientul: „Nu știu ce vreau”</figcaption>
-                    <figcaption class="mb">Tu: „Știu eu. Ți l-am și făcut.”</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section class="slide era" id="an-era5" data-name="2025+: Era anticipării" data-sec="Era 5 din 5" data-era="4" data-steps="1"
+          data-q="„Și ajungem la prezent. Dacă toți produc, distribuie, au informația și își studiază clientul, ce mai rămâne de făcut ca să fii primul?”"
+          data-a="Vor câștiga cei care știu [ce își dorește clientul] înainte ca el să-și dea seama." data-who="coloana stângă" data-meme="era5"
+          data-mt="Clientul: „Nu știu ce vreau”" data-mb="Tu: „Știu eu. Ți l-am și făcut.”">
           <p class="sn-next" hidden>Dacă toți fac deja tot, ce mai rămâne ca să fii primul?</p>
           <div class="sn" hidden>
             <p data-k="say">„Și ajungem la prezent: 2025 și mai departe. Dacă toți produc, distribuie, au informația și își studiază clientul, <b>ce mai rămâne de făcut</b> ca să fii primul?”</p>
             <p data-k="do">Întreabă coloana <b>stângă</b>. Lasă o pauză: e cea mai grea întrebare.</p>
-            <p data-k="do">▶ Click: apare răspunsul</p>
+            <p data-k="do">▶ Click: cardul se întoarce, apare răspunsul</p>
             <p data-k="say">Am intrat în <b>era anticipării</b>: vor câștiga cei care știu ce își dorește clientul <b>înainte ca el să-și realizeze dorința</b>.</p>
             <p data-k="go">→ rețeta lipsă</p>
           </div>
         </section>
 
-        <!-- ================= 10: REȚETA ================= -->
-        <section class="slide" id="an-reteta" data-name="Fiecare eră a avut o rețetă">
-          <div class="wrap">
-            <span class="kick r" style="--i: 0"><i style="--c: var(--y)"></i>Pe scurt</span>
-            <h2 class="an-h2 an-wide r" style="--i: 1">Fiecare eră a avut o <span class="mk">rețetă</span>.</h2>
-            <div class="an-recipe r" style="--i: 2">
-              <div style="--c: var(--o)"><em>🏭</em><b>Producție</b><span>produci mai mult</span></div>
-              <div style="--c: var(--b)"><em>🚚</em><b>Distribuție</b><span>ajungi mai departe</span></div>
-              <div style="--c: var(--l)"><em>💾</em><b>Informație</b><span>știi mai mult</span></div>
-              <div style="--c: var(--g)"><em>🎯</em><b>Consumator</b><span>îl cunoști mai bine</span></div>
-              <div class="none" style="--c: var(--y)"><em>🔮</em><b>Anticipare</b><span>rețetă? nu există</span></div>
-            </div>
-            <div class="an-punch" data-step="1">
-              <p>Mâine nu poate fi ghicit după <b>regulile de ieri</b>.</p>
-              <figure class="meme sm" style="--rot: 4deg; --mc: var(--y)" data-gif="img/meme/reteta" data-emo="🤷">
-                <figcaption class="mt">Rețeta pentru 2026:</figcaption>
-                <figcaption class="mb">(nu există)</figcaption>
-              </figure>
-            </div>
+        <!-- ============ 10: REȚETA ============ -->
+        <section class="slide" id="an-reteta" data-name="Fiecare eră a avut o rețetă" data-sec="Pe scurt" data-steps="1">
+          <p class="lbl rc-lbl">(04) Pe scurt</p>
+          <h2 class="rc-h" data-split>Fiecare eră a avut o <em class="ser or">rețetă.</em></h2>
+          <div class="rc-row">
+            <div class="rc-it"><div class="acard" data-era="0" data-flip-id="c0"></div><span>produci mai mult</span></div>
+            <div class="rc-it"><div class="acard" data-era="1" data-flip-id="c1"></div><span>ajungi mai departe</span></div>
+            <div class="rc-it"><div class="acard" data-era="2" data-flip-id="c2"></div><span>știi mai mult</span></div>
+            <div class="rc-it"><div class="acard" data-era="3" data-flip-id="c3"></div><span>îl cunoști mai bine</span></div>
+            <div class="rc-it rc-none"><div class="acard" data-era="4" data-flip-id="c4"></div><span>rețetă? <b>nu există</b></span></div>
           </div>
-          <div class="an-marq" aria-hidden="true"><div><span>imprevizibil</span><span>nou</span><span>neanticipat</span><span>fără rețetă</span><span>imprevizibil</span><span>nou</span><span>neanticipat</span><span>fără rețetă</span></div></div>
+          <p class="rc-punch" data-step="1" data-words>Mâine nu poate fi ghicit după regulile de ieri.</p>
+          <figure class="meme" data-step="1" data-gif="reteta" style="--mc: var(--ye); --r: 6deg">
+            <figcaption class="mt">Rețeta pentru 2026:</figcaption>
+            <figcaption class="mb">(nu există)</figcaption>
+          </figure>
+          <div class="marq" data-step="1"><div class="marq-in"></div></div>
           <div class="sn" hidden>
             <p data-k="say">Fiecare eră a avut o <b>rețetă</b>: produci mai mult, ajungi mai departe, știi mai mult, îl cunoști mai bine pe client.</p>
             <p data-k="do">▶ Click: mesajul</p>
@@ -359,128 +234,126 @@
           </div>
         </section>
 
-        <!-- ================= 11: CINEMA ================= -->
-        <section class="slide" id="an-cinema" data-name="Cinema: de la rețetă la surpriză">
-          <div class="wrap an-split">
-            <div class="an-col">
-              <span class="kick r" style="--i: 0"><i style="--c: var(--o)"></i>Exemplul 1: cinema și storytelling</span>
-              <h2 class="an-h2 r" style="--i: 1">De la <span class="mk">Hero’s Journey</span> la finaluri imprevizibile</h2>
-              <div class="ask r" style="--i: 2">
-                <span class="side">✋ Toată sala</span>
-                <p>„Ridicați mâna dacă ați ghicit vreodată <b>finalul unui film</b> din primele 20 de minute.”</p>
-              </div>
-              <div class="ans" data-step="1">
-                <span class="ans-k">Azi</span>
-                <p>Regizorii și scenariștii <b>sparg șabloanele</b> și diversifică finalurile, ca experiența să fie neanticipată.</p>
-              </div>
-            </div>
-            <div class="an-stack">
-              <svg class="hero-c r" style="--i: 2" viewBox="0 0 400 400" aria-label="Schema Hero’s Journey">
-                <circle cx="200" cy="200" r="150" class="hc-ring" />
-                <g class="hc-dots"></g>
-              </svg>
-              <figure class="meme sm on-top" data-step="1" style="--rot: -4deg; --mc: var(--o)" data-gif="img/meme/cinema" data-emo="😱">
-                <figcaption class="mt">Eu, în minutul 20: „Știu cum se termină”</figcaption>
-                <figcaption class="mb">Filmul:</figcaption>
-              </figure>
-            </div>
+        <!-- ============ 11: CINEMA ============ -->
+        <section class="slide" id="an-cinema" data-name="Cinema: de la rețetă la surpriză" data-sec="Exemplul 1 din 3" data-steps="1">
+          <p class="lbl c-lbl">(05) Cinema și storytelling</p>
+          <h2 class="c-h" data-split>De la <span class="or">Hero’s Journey</span> la finaluri imprevizibile.</h2>
+          <div class="ask c-ask">
+            <p data-words>„Ridicați mâna dacă ați ghicit vreodată finalul unui film din primele 20 de minute.”</p>
           </div>
+          <div class="ans c-ans" data-step="1">
+            <span class="lbl">Azi</span>
+            <p>Regizorii <span class="hl" style="--hc: var(--or)">sparg șabloanele</span> și diversifică finalurile, ca experiența să fie neanticipată.</p>
+          </div>
+          <svg class="hj" viewBox="0 0 760 760" aria-label="Schema Hero’s Journey">
+            <circle class="hj-ring" cx="380" cy="380" r="250" />
+            <g class="hj-st"></g>
+            <text class="hj-mid" x="380" y="370" text-anchor="middle">Hero’s Journey</text>
+            <text class="hj-sub" x="380" y="410" text-anchor="middle">rețeta după care ghiceai finalul</text>
+            <circle class="hj-run" cx="380" cy="130" r="16" />
+          </svg>
+          <div class="cur" data-cur="toată sala" style="--cc: var(--ye)"></div>
+          <figure class="meme" data-step="1" data-gif="cinema" style="--mc: var(--or); --r: -7deg">
+            <figcaption class="mt">Eu, în minutul 20: „Știu cum se termină”</figcaption>
+            <figcaption class="mb">Eu, la final:</figcaption>
+          </figure>
           <p class="sn-next" hidden>Ridicați mâna dacă ați ghicit finalul unui film din primele 20 de minute.</p>
           <div class="sn" hidden>
             <p data-k="say">Mâine nu ne putem aștepta la nimic predictibil după regulile de ieri. Hai să vedem 3 exemple. Primul: <b>cinema</b>.</p>
             <p data-k="say">Aproape orice film urma schema <b>Hero’s Journey</b>: eroul pleacă, trece prin încercări, se întoarce schimbat.</p>
             <p data-k="say">„<b>Ridicați mâna</b> dacă ați ghicit finalul unui film încă din primele 20 de minute. De ce credeți că ne plictisesc azi filmele făcute după rețetă?”</p>
-            <p data-k="do">▶ Click: ce fac regizorii azi</p>
+            <p data-k="do">▶ Click: punctul iese din cerc, apare ce fac regizorii azi</p>
             <p data-k="say">Azi regizorii <b>sparg șabloanele</b> și diversifică finalurile, ca să ofere o experiență neanticipată.</p>
             <p data-k="go">→ tehnologie</p>
           </div>
         </section>
 
-        <!-- ================= 12: TEHNOLOGIE ================= -->
-        <section class="slide" id="an-tech" data-name="Tehnologie: dorințe nerostite">
-          <div class="wrap">
-            <span class="kick r" style="--i: 0"><i style="--c: var(--b)"></i>Exemplul 2: tehnologie și produse</span>
-            <h2 class="an-h2 an-wide r" style="--i: 1">De la sondaje la <span class="mk">dorințe nerostite</span></h2>
-            <div class="an-vs">
-              <div class="vs-card r" style="--i: 2; --c: var(--soft)">
-                <span class="vs-k">Companiile clasice</span>
-                <p>Întrebau consumatorul ce vrea și primeau răspunsuri mici:</p>
-                <div class="bub">„Vrem o <b>tastatură mai bună</b>.” ⌨️</div>
-              </div>
-              <div class="vs-card hot" data-step="1" style="--c: var(--b)">
-                <span class="vs-k">Pionierii</span>
-                <p>Au anticipat ce nu cerea nimeni într-un focus-grup:</p>
-                <div class="chips"><span>📱 ecranul touch</span><span>🎧 căștile wireless</span></div>
-              </div>
-              <figure class="meme sm" data-step="1" style="--rot: 4deg; --mc: var(--b)" data-gif="img/meme/tech" data-emo="🎤">
-                <figcaption class="mt">Focus-grupul: „Vrem butoane mai mari”</figcaption>
-                <figcaption class="mb">Pionierul: „Scoatem butoanele”</figcaption>
-              </figure>
-            </div>
+        <!-- ============ 12: TEHNOLOGIE ============ -->
+        <section class="slide" id="an-tech" data-name="Tehnologie: dorințe nerostite" data-sec="Exemplul 2 din 3" data-steps="1">
+          <p class="lbl tc-lbl">(06) Tehnologie și produse</p>
+          <h2 class="tc-h" data-split>De la sondaje la <span class="bl">dorințe nerostite.</span></h2>
+          <div class="chat">
+            <p class="chat-k">Focus-grup, 2005</p>
+            <div class="bub q">Ce v-ați dori de la telefonul vostru?</div>
+            <div class="bub a typing"><i></i><i></i><i></i></div>
+            <div class="bub a ans">Vrem o <b>tastatură mai bună</b>.</div>
           </div>
+          <svg class="kbd" viewBox="0 0 520 220" aria-hidden="true"></svg>
+          <div class="pio" data-step="1">
+            <p class="chat-k">Pionierii au anticipat</p>
+            <div class="pio-it"><svg class="ic" data-ic="phone" viewBox="0 0 120 120"></svg><b>ecranul touch</b></div>
+            <div class="pio-it"><svg class="ic" data-ic="buds" viewBox="0 0 120 120"></svg><b>căștile wireless</b></div>
+            <p class="pio-n">Nimeni nu le-a cerut într-un focus-grup.</p>
+          </div>
+          <figure class="meme" data-step="1" data-gif="tech" style="--mc: var(--bl); --r: 6deg">
+            <figcaption class="mt">Focus-grupul: „Vrem butoane mai mari”</figcaption>
+            <figcaption class="mb">Pionierul: „Scoatem butoanele”</figcaption>
+          </figure>
           <div class="sn" hidden>
             <p data-k="say">Al doilea exemplu: <b>tehnologia</b>. Companiile clasice întrebau consumatorul ce vrea.</p>
             <p data-k="say">Și primeau răspunsuri mici, incrementale: „vrem o <b>tastatură mai bună</b>”.</p>
-            <p data-k="do">▶ Click: pionierii</p>
+            <p data-k="do">▶ Click: tastatura cade, apar pionierii</p>
             <p data-k="say">Pionierii au anticipat nevoi pe care nimeni nu le cerea: <b>ecranul touch</b>, <b>căștile wireless</b>. Nimeni nu le-a cerut într-un focus-grup.</p>
             <p data-k="go">→ muzică și media</p>
           </div>
         </section>
 
-        <!-- ================= 13: MUZICĂ ȘI MEDIA ================= -->
-        <section class="slide" id="an-muzica" data-name="Muzică și media: formate noi">
-          <div class="wrap">
-            <span class="kick r" style="--i: 0"><i style="--c: var(--l)"></i>Exemplul 3: muzică și media</span>
-            <h2 class="an-h2 an-wide r" style="--i: 1">De la 4 minute la radio la <span class="mk">experiențe interactive</span></h2>
-            <div class="an-vs">
-              <div class="vs-card r" style="--i: 2; --c: var(--soft)">
-                <span class="vs-k">Înainte</span>
-                <p>Piesa de <b>3–4 minute</b>, gândită pentru radio. Așteptai să fie difuzată.</p>
-                <div class="radio" aria-hidden="true"><em>📻</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <!-- ============ 13: MUZICĂ ȘI MEDIA ============ -->
+        <section class="slide" id="an-muzica" data-name="Muzică și media: formate noi" data-sec="Exemplul 3 din 3" data-steps="1">
+          <p class="lbl m-lbl">(07) Muzică și media</p>
+          <h2 class="m-h" data-split>De la 4 minute la radio la <span class="li">experiențe interactive.</span></h2>
+          <div class="radio">
+            <svg class="ic" data-ic="radio" viewBox="0 0 120 120"></svg>
+            <div class="radio-t"><b id="radio-t">3:59</b><span>piesa pentru radio</span></div>
+            <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="phone" data-step="1">
+            <div class="ph-scr">
+              <div class="ph-feed">
+                <span style="--c: var(--li)">remix</span><span style="--c: var(--ye)">trend</span><span style="--c: var(--or)">live</span>
+                <span style="--c: var(--gr)">duet</span><span style="--c: var(--bl)">reacții</span><span style="--c: var(--li)">remix</span>
+                <span style="--c: var(--ye)">trend</span><span style="--c: var(--or)">live</span>
               </div>
-              <div class="vs-card hot" data-step="1" style="--c: var(--l)">
-                <span class="vs-k">Acum</span>
-                <p>Creatorii anticipează cum consumă publicul și <b>co-creează emoția</b> cu el:</p>
-                <div class="chips"><span>📱 formate native</span><span>🔁 remixuri și trenduri</span><span>🔴 live</span></div>
-              </div>
-              <figure class="meme sm" data-step="1" style="--rot: -4deg; --mc: var(--l)" data-gif="img/meme/muzica" data-emo="⏳">
-                <figcaption class="mt">Radioul: „Piesa are 4 minute”</figcaption>
-                <figcaption class="mb">Publicul: „Ai 7 secunde”</figcaption>
-              </figure>
+              <div class="ph-cd"><b id="ph-cd">7</b><span>secunde</span></div>
             </div>
           </div>
+          <p class="m-n" data-step="1">Creatorii anticipează cum consumă publicul și <span class="hl" style="--hc: var(--li)">co-creează emoția</span> cu el.</p>
+          <figure class="meme" data-step="1" data-gif="muzica" style="--mc: var(--li); --r: -6deg">
+            <figcaption class="mt">Radioul: „Piesa are 4 minute”</figcaption>
+            <figcaption class="mb">Publicul: „Ai 7 secunde”</figcaption>
+          </figure>
           <div class="sn" hidden>
             <p data-k="say">Al treilea: <b>muzica și media</b>. Standardul era piesa de 4 minute pentru radio.</p>
-            <p data-k="do">▶ Click: acum</p>
+            <p data-k="do">▶ Click: telefonul</p>
             <p data-k="say">Azi creatorii nu mai așteaptă difuzarea clasică. <b>Anticipează</b> cum consumă publicul și co-creează emoția cu el, în formate native și dinamice.</p>
             <p data-k="go">→ de ce e șansa voastră</p>
           </div>
         </section>
 
-        <!-- ================= 14: ȘANSA VOASTRĂ ================= -->
-        <section class="slide" id="an-sansa" data-name="Șansa voastră ca antreprenori">
-          <div class="wrap">
-            <span class="kick r" style="--i: 0"><i style="--c: var(--g)"></i>De ce contează pentru voi</span>
-            <h2 class="an-h2 an-wide r" style="--i: 1">Era anticipării e <span class="mk">șansa voastră</span>.</h2>
-            <div class="an-then">
-              <div class="th-card old r" style="--i: 2">
-                <span class="vs-k">Înainte aveai nevoie de</span>
-                <ul><li>🏭 fabrici</li><li>🚚 rețele logistice uriașe</li><li>💰 bugete de milioane</li></ul>
-              </div>
-              <div class="th-card new" data-step="1">
-                <span class="vs-k">Azi îți trebuie</span>
-                <ul><li>💻 un laptop</li><li>💡 intuiție creativă</li><li>🔥 curaj</li></ul>
-              </div>
-              <figure class="meme sm" data-step="1" style="--rot: 4deg; --mc: var(--g)" data-gif="img/meme/sansa" data-emo="🔋">
-                <figcaption class="mt">Fabrica ta în 2026:</figcaption>
-                <figcaption class="mb">un laptop cu 12% baterie</figcaption>
-              </figure>
-            </div>
-            <p class="an-me-line" data-step="2">Exact așa am pornit și eu <b>cele două startup-uri</b> ale mele.</p>
+        <!-- ============ 14: ȘANSA VOASTRĂ ============ -->
+        <section class="slide" id="an-sansa" data-name="Șansa voastră ca antreprenori" data-sec="De ce contează" data-steps="2">
+          <p class="lbl s-lbl">(08) De ce contează pentru voi</p>
+          <h2 class="s-h" data-split>Era anticipării e <span class="gr-t">șansa voastră.</span></h2>
+          <div class="s-col s-old">
+            <p class="lbl">Înainte îți trebuiau</p>
+            <div class="s-it"><svg class="ic" data-ic="factory" viewBox="0 0 120 120"></svg><b>fabrici</b><svg class="strike" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 26C90 14 230 30 396 12" /></svg></div>
+            <div class="s-it"><svg class="ic" data-ic="truck" viewBox="0 0 120 120"></svg><b>rețele logistice</b><svg class="strike" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 14C120 30 260 10 396 28" /></svg></div>
+            <div class="s-it"><svg class="ic" data-ic="money" viewBox="0 0 120 120"></svg><b>bugete de milioane</b><svg class="strike" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 22C110 10 250 34 396 16" /></svg></div>
           </div>
+          <div class="s-col s-new" data-step="1">
+            <p class="lbl">Azi îți trebuie</p>
+            <div class="s-it"><svg class="ic" data-ic="laptop" viewBox="0 0 120 120"></svg><b>un laptop</b></div>
+            <div class="s-it"><svg class="ic" data-ic="bulb" viewBox="0 0 120 120"></svg><b>intuiție creativă</b></div>
+            <div class="s-it"><svg class="ic" data-ic="flame" viewBox="0 0 120 120"></svg><b>curaj</b></div>
+          </div>
+          <figure class="meme" data-step="1" data-gif="sansa" style="--mc: var(--gr); --r: 6deg">
+            <figcaption class="mt">Fabrica ta în 2026:</figcaption>
+            <figcaption class="mb">un laptop cu 12% baterie</figcaption>
+          </figure>
+          <p class="s-me" data-step="2" data-words>Exact așa am pornit și eu cele două startup-uri ale mele.</p>
           <div class="sn" hidden>
             <p data-k="say">De ce e era anticipării <b>șansa voastră</b>? În erele trecute aveai nevoie de fabrici, rețele logistice uriașe, bugete de milioane.</p>
-            <p data-k="do">▶ Click: ce îți trebuie azi</p>
+            <p data-k="do">▶ Click: se taie, apare ce îți trebuie azi</p>
             <p data-k="say">Azi barierele de intrare au dispărut. Un student cu <b>intuiție creativă și curaj</b> poate lansa un startup de la zero.</p>
             <p data-k="do">▶ Click: povestea ta</p>
             <p data-k="say">Exact așa am început și eu cele <b>două startup-uri</b> ale mele.</p>
@@ -488,30 +361,29 @@
           </div>
         </section>
 
-        <!-- ================= 15: CULISELE ================= -->
-        <section class="slide" id="an-culise" data-name="Culisele: ce s-a întâmplat în sală">
-          <div class="wrap">
-            <span class="kick r" style="--i: 0"><i style="--c: var(--o)"></i>Stop. Culisele</span>
-            <h2 class="an-h2 an-wide r" style="--i: 1">În ultimele 16 minute ați făcut deja <span class="mk">primul pas</span>.</h2>
-            <div class="an-trio">
-              <div class="tr-card" data-step="1" style="--c: var(--y); --rot: -2deg">
-                <em>🙋</em><b>Curajul</b>
-                <p>Când ați ridicat mâna și ați povestit o chestie nebună, fără să știți unde duce discuția.</p>
-              </div>
-              <div class="tr-card" data-step="2" style="--c: var(--g); --rot: 1.5deg">
-                <em>🧪</em><b>Experimentarea</b>
-                <p>Când ați testat ipoteze și ați ghicit regulile fiecărei ere, înainte să le arăt.</p>
-              </div>
-              <div class="tr-card" data-step="3" style="--c: var(--l); --rot: -1.5deg">
-                <em>🎨</em><b>Creativitatea</b>
-                <p>Când ați construit sesiunea asta împreună cu mine, fără nicio rețetă.</p>
-              </div>
-              <figure class="meme sm" data-step="3" style="--rot: 5deg; --mc: var(--o)" data-gif="img/meme/aha" data-emo="🤯">
-                <figcaption class="mt">Voi în minutul 1: „E doar un ice-breaker”</figcaption>
-                <figcaption class="mb">Voi acum: antreprenori</figcaption>
-              </figure>
-            </div>
+        <!-- ============ 15: CULISELE ============ -->
+        <section class="slide" id="an-culise" data-name="Culisele: ce s-a întâmplat în sală" data-sec="Culisele" data-steps="3">
+          <p class="cu-stop">Stop.</p>
+          <h2 class="cu-h" data-split>În ultimele 16 minute ați făcut deja <span class="or">primul pas.</span></h2>
+          <div class="cu-q" data-step="1" style="--c: var(--ye); --r: -3deg">
+            <svg class="ic" data-ic="hand" viewBox="0 0 120 120"></svg>
+            <b>curaj</b>
+            <p>Când ați ridicat mâna și ați povestit o chestie nebună, fără să știți unde duce discuția.</p>
           </div>
+          <div class="cu-q" data-step="2" style="--c: var(--gr); --r: 2deg">
+            <svg class="ic" data-ic="flask" viewBox="0 0 120 120"></svg>
+            <b>experiment</b>
+            <p>Când ați testat ipoteze și ați ghicit regulile fiecărei ere, înainte să le arăt.</p>
+          </div>
+          <div class="cu-q" data-step="3" style="--c: var(--li); --r: -2deg">
+            <svg class="ic" data-ic="spark" viewBox="0 0 120 120"></svg>
+            <b>creativitate</b>
+            <p>Când ați construit sesiunea asta împreună cu mine, fără nicio rețetă.</p>
+          </div>
+          <figure class="meme" data-step="3" data-gif="aha" style="--mc: var(--or); --r: 7deg">
+            <figcaption class="mt">Voi în minutul 1: „E doar un ice-breaker”</figcaption>
+            <figcaption class="mb">Voi acum: antreprenori</figcaption>
+          </figure>
           <div class="sn" hidden>
             <p data-k="say">Stop. Vreau să vă arăt <b>ce s-a întâmplat de fapt</b> în sala asta în ultimele 16 minute.</p>
             <p data-k="do">▶ Click: curajul</p>
@@ -524,26 +396,17 @@
           </div>
         </section>
 
-        <!-- ================= 16: FINAL ================= -->
-        <section class="slide" id="an-final" data-name="Mesajul cheie și mulțumesc">
-          <canvas class="an-confetti" id="an-confetti" aria-hidden="true"></canvas>
-          <div class="wrap an-end">
-            <div class="an-col">
-              <div class="an-eq r" style="--i: 0">
-                <span style="--c: var(--y)">curaj</span><i>+</i><span style="--c: var(--g)">experiment</span><i>+</i><span style="--c: var(--l)">creativitate</span>
-              </div>
-              <h2 class="an-h1 an-thanks r" style="--i: 1">Primul pas l‑ați făcut <span class="mk">deja</span>. Aici, în sală.</h2>
-              <p class="an-lede r" style="--i: 2">Mulțumesc! Ne vedem în era anticipării.</p>
-              <div class="an-by r" style="--i: 3">
-                <i aria-hidden="true">SA</i>
-                <span><b>Sorin Arseni Hodoroja</b>@sorinarseni / university.sorinarseni.com</span>
-              </div>
-            </div>
-            <div class="an-qr r" style="--i: 2">
-              <div id="an-qr" aria-label="Cod QR către prezentare"></div>
-              <span>Prezentarea, pe telefonul tău</span>
-            </div>
+        <!-- ============ 16: FINAL ============ -->
+        <section class="slide" id="an-final" data-name="Mesajul cheie și mulțumesc" data-sec="Mulțumesc">
+          <canvas class="confetti" id="confetti" width="1920" height="1080"></canvas>
+          <div class="f-eq">
+            <span style="--c: var(--ye)">curaj</span><i>+</i><span style="--c: var(--gr)">experiment</span><i>+</i><span style="--c: var(--li)">creativitate</span>
           </div>
+          <h2 class="f-h" data-split>Primul pas l‑ați făcut deja. <em class="ser or">Aici, în sală.</em></h2>
+          <p class="f-thx">Mulțumesc!</p>
+          <p class="f-by"><b>Sorin Arseni Hodoroja</b><span>@sorinarseni / university.sorinarseni.com</span><small>GIF-uri: GIPHY</small></p>
+          <div class="f-qr"><div id="f-qr"></div><span>Prezentarea, pe telefonul tău</span></div>
+          <div class="cur" data-cur="voi" style="--cc: var(--li)"></div>
           <div class="sn" hidden>
             <p data-k="say">Exact această combinație, <b>curaj, experiment și creativitate</b>, e fundamentul pe care am pornit și eu cele două startup-uri.</p>
             <p data-k="say">Iar primul pas în era anticipării și spre propriul vostru drum antreprenorial l-ați făcut <b>deja, chiar aici, în sală</b>.</p>
@@ -551,11 +414,20 @@
             <p data-k="do">Codul QR deschide prezentarea pe telefoanele lor.</p>
           </div>
         </section>
-      </main>
+
+        <div class="blank" id="blank" hidden></div>
+      </div>
     </div>
 
-    <script src="js/base.js"></script>
+    <script src="js/vendor/gsap/gsap.min.js"></script>
+    <script src="js/vendor/gsap/SplitText.min.js"></script>
+    <script src="js/vendor/gsap/Flip.min.js"></script>
+    <script src="js/vendor/gsap/DrawSVGPlugin.min.js"></script>
+    <script src="js/vendor/gsap/MotionPathPlugin.min.js"></script>
+    <script src="js/vendor/gsap/Physics2DPlugin.min.js"></script>
+    <script src="js/vendor/gsap/ScrambleTextPlugin.min.js"></script>
     <script src="js/vendor/qrcode.js"></script>
+    <script src="js/anticipare-gif.js"></script>
     <script src="js/anticipare.js"></script>
     <script src="js/remote-host.js"></script>
   </body>
