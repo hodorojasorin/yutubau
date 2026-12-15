@@ -313,7 +313,8 @@
   // meme-ul „se lipește” pe slide, ca un sticker
   function slap(m) {
     var tl = gsap.timeline();
-    tl.fromTo(m, { autoAlpha: 0, scale: 1.9, rotation: 22 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2.2)" });
+    var r = parseFloat(getComputedStyle(m).getPropertyValue("--r")) || 0;
+    tl.fromTo(m, { autoAlpha: 0, scale: 1.9, rotation: r + 22 }, { autoAlpha: 1, scale: 1, rotation: r, duration: 0.55, ease: "back.out(2.2)" });
     tl.fromTo($$("figcaption", m), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.25);
     return tl;
   }
@@ -418,13 +419,9 @@
     var tl = gsap.timeline(),
       idle = [];
     var rows = $$(".e-rows li", s),
-      brw = $(".brw", s),
-      url = $("#brw-url"),
-      tiles = $$(".brw-grid span", s),
+      cards = $$(".bbk", s),
+      caps = $$(".bbk figcaption", s),
       cur = $(".cur", s);
-    var bar = at($(".brw-url", s), 0.06, 0.6),
-      tile = at(tiles[4], 0.5, 0.55);
-    url.textContent = "";
     tl.add(fadeUp($(".e-lbl", s), 16), 0.05);
     tl.add(rise($(".e-h", s)), 0.1);
     rows.forEach(function (li, j) {
@@ -432,17 +429,24 @@
       tl.fromTo(li, { "--ln": 0 }, { "--ln": 1, duration: 0.9, ease: "power3.inOut" }, t0);
       tl.fromTo(li.children, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.06 }, t0 + 0.15);
     });
-    tl.fromTo(brw, { autoAlpha: 0, y: 80, rotation: 3, scale: 0.94 }, { autoAlpha: 1, y: 0, rotation: 0, scale: 1, duration: 1.1, ease: "power3.out" }, 0.5);
-    var txt = "university.sorinarseni.com",
-      o = { n: 0 };
-    tl.to(o, { n: txt.length, duration: 1.3, ease: "none", onUpdate: function () { url.textContent = txt.slice(0, Math.round(o.n)); } }, 1.6);
-    tl.fromTo(tiles, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: "back.out(1.8)", stagger: { each: 0.05, from: "start" } }, 2.9);
-    cursor(tl, idle, cur, bar, [2100, 120], 1.0);
+    // brandbook-urile vin ca două carduri aruncate pe masă
+    tl.fromTo(
+      cards,
+      { x: 900, y: 260, rotation: function (j) { return j ? 28 : 18; }, autoAlpha: 0 },
+      { x: 0, y: 0, rotation: function (j) { return j ? 3 : -4; }, autoAlpha: 1, duration: 1.2, ease: "power3.out", stagger: 0.22 },
+      0.5,
+    );
+    tl.fromTo(caps, { autoAlpha: 0, scale: 0.4, rotation: -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.4)", stagger: 0.2 }, 1.5);
+    idle.push(gsap.to(cards, { y: "-=12", duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.5, delay: 2 }));
+    // cursorul „Sorin” arată întâi spre ARSENI, apoi spre MEDIYEAH
+    var pa = { x: cards[0].offsetLeft + 560, y: cards[0].offsetTop + 120 },
+      pm = { x: cards[1].offsetLeft + 420, y: cards[1].offsetTop + 286 };
+    cursor(tl, idle, cur, pa, [2100, 120], 1.4);
     tl.add(function () {
       gsap.killTweensOf(cur);
-      gsap.to(cur, { x: tile.x - 4, y: tile.y - 2, duration: 1, ease: "power3.inOut" });
-      gsap.to(tiles[4], { scale: 0.9, yoyo: true, repeat: 1, duration: 0.12, delay: 1 });
-    }, 3.4);
+      idle.push(gsap.to(cur, { x: pm.x - 4, y: pm.y - 2, duration: 1.1, ease: "power3.inOut", delay: 1.2 }));
+      idle.push(gsap.fromTo(cur, { x: pm.x - 4, y: pm.y - 2 }, { x: pm.x + 6, y: pm.y + 5, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.3, immediateRender: false }));
+    }, 2.7);
     var m = $(".meme", s);
     gsap.set(m, { autoAlpha: 0 });
     return { tl: tl, idle: idle, steps: [gsap.timeline({ paused: true }).add(slap(m))] };

@@ -524,7 +524,6 @@ h2 {
   box-shadow:
     0 30px 60px -24px rgba(20, 14, 40, 0.45),
     0 6px 14px -6px rgba(20, 14, 40, 0.2);
-  rotate: var(--r, 0deg);
 }
 
 .meme .gif,
@@ -709,7 +708,7 @@ h2 {
 .e-rows {
   left: 120px;
   top: 470px;
-  width: 860px;
+  width: 800px;
   padding: 0;
   list-style: none;
 }
@@ -755,83 +754,59 @@ h2 {
   font-weight: 500;
 }
 
-.brw {
-  left: 1080px;
-  top: 410px;
-  width: 720px;
-  height: 570px;
-  border-radius: 28px;
-  background: #fff;
+.e-rows .tg {
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.24em;
+  background: var(--tc);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* cele două brandbook-uri, ca două carduri aruncate pe masă */
+.bbk {
+  z-index: 5;
+  width: 620px;
+  margin: 0;
+}
+
+.bbk[data-k="arseni"] {
+  left: 1000px;
+  top: 440px;
+}
+
+.bbk[data-k="mediyeah"] {
+  z-index: 6;
+  left: 1250px;
+  top: 672px;
+}
+
+.bbk[data-k="mediyeah"] figcaption {
+  left: auto;
+  right: 22px;
+}
+
+.bbk img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
   box-shadow:
-    0 50px 90px -40px rgba(20, 14, 40, 0.4),
-    0 0 0 1.5px var(--line);
-  overflow: hidden;
+    0 40px 80px -36px rgba(20, 14, 40, 0.55),
+    0 0 0 1.5px rgba(17, 17, 19, 0.08);
 }
 
-.brw-top {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 64px;
-  padding: 0 22px;
-  background: var(--soft);
-}
-
-.brw-top > i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #d6d5dd;
-}
-
-.brw-url {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  height: 38px;
-  margin-left: 16px;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: #fff;
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.caret {
-  width: 2px;
-  height: 22px;
-  margin-left: 2px;
-  background: var(--ink);
-  animation: blink 0.9s steps(2, start) infinite;
-}
-
-.brw-page {
-  padding: 30px 34px;
-}
-
-.brw-h {
-  margin: 0 0 20px;
-  font-size: 44px;
+.bbk figcaption {
+  position: absolute;
+  left: 22px;
+  top: -22px;
+  padding: 8px 16px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--tc);
+  color: var(--ink);
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.brw-h span {
-  margin-left: 10px;
-  color: var(--gray);
-  font-size: 26px;
-}
-
-.brw-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.brw-grid span {
-  height: 112px;
-  border-radius: 18px;
-  background: var(--c);
+  white-space: nowrap;
 }
 
 #an-eu .meme {
