@@ -1,0 +1,32 @@
+MEME-URI PENTRU PREZENTAREA „ERA ANTICIPĂRII” (anticipare.html)
+
+Cum adaugi un GIF:
+1. Caută GIF-ul pe giphy.com sau tenor.com.
+2. Descarcă-l și pune-l în folderul ăsta (img/meme/), cu numele din lista de mai jos.
+   Merge .gif, .webp sau .mp4 (mp4 e mai mic și se încarcă mai repede).
+3. Reîncarcă prezentarea. Până pui GIF-ul, în locul lui se vede un emoji care se mișcă.
+
+Textul de sus și de jos e deja scris pe slide, peste GIF. Alege GIF-uri FĂRĂ text pe ele.
+
+nebun     slide 2   „Eu, înainte de o idee nebună / Ce poate să meargă prost?”   caută: here we go, let's go, chaos
+eu        slide 3   „Eu la 3 noaptea / Încă un slide și mă culc”               caută: typing fast, tired coding, cat keyboard
+era1      slide 5   „Orice culoare vrei / atâta timp cât e neagră”              caută: assembly line, factory, old car
+era2      slide 6   „Cel mai bun produs / nu ajunge nici până la Orhei”         caută: waiting skeleton, delivery fail, lost truck
+era3      slide 7   „1999: Ai email? / Da, am și dial-up”                       caută: dial up, old computer, 90s internet
+era4      slide 8   „Algoritmul / Ce zici de niște adidași?”                    caută: i'm watching you, suspicious, side eye
+era5      slide 9   „Nu știu ce vreau / Știu eu. Ți l-am și făcut.”             caută: i know, crystal ball, wink
+reteta    slide 10  „Rețeta pentru 2026 / (nu există)”                         caută: shrug, confused, no idea
+cinema    slide 11  „Știu cum se termină / Filmul:”                            caută: plot twist, shocked, jaw drop
+tech      slide 12  „Butoane mai mari / Scoatem butoanele”                     caută: mic drop, mind blown
+muzica    slide 13  „Piesa are 4 minute / Ai 7 secunde”                         caută: impatient, waiting, tapping fingers
+sansa     slide 14  „Fabrica ta în 2026 / un laptop cu 12% baterie”             caută: low battery, laptop dying, panic
+aha       slide 15  „E doar un ice-breaker / Voi acum: antreprenori”            caută: mind blown, wait what, realization
+
+Tastele (merg și de pe clicker):
+→  ↓  PageDown  Spațiu  Enter   pasul următor (întâi răspunsul, apoi slide-ul următor)
+←  ↑  PageUp  Backspace         înapoi
+F sau F5                         ecran complet
+B sau .                          ecran negru (încă o dată, sau orice click înainte, îl scoate)
+W sau ,                          ecran alb
+T                                telecomanda de pe telefon (cod QR)
+Home / End                       primul / ultimul slide

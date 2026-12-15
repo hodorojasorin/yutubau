@@ -122,7 +122,7 @@
     var s = state.sec + (Date.now() - gotAt) / 1000;
     var t = $("time");
     t.textContent = fmt(s);
-    t.classList.toggle("late", s >= 7 * 60);
+    t.classList.toggle("late", s >= (state.late || 7 * 60));
   }
   setInterval(tick, 250);
 

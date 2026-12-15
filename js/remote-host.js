@@ -229,7 +229,10 @@
   }
   function onData(m) {
     if (!m || typeof m !== "object") return;
-    if (m.t === "go") go(here() + (m.d > 0 ? 1 : -1));
+    // prezentările cu pași (întâi întrebarea, apoi răspunsul) trec întâi prin pași
+    if (m.t === "go") {
+      if (!(window.SRNStep && window.SRNStep(m.d > 0 ? 1 : -1))) go(here() + (m.d > 0 ? 1 : -1));
+    }
     else if (m.t === "goto") go(+m.i || 0);
     else if (m.t === "reset") resetTime();
     else if (m.t === "act" && window.SRNActions) {
@@ -266,7 +269,7 @@
       t: "state",
       i: i,
       n: slides.length,
-      name: s.dataset.name || txt(s.querySelector("h1,h2")),
+      name: (s.dataset.name || txt(s.querySelector("h1,h2"))) + (window.SRNStepInfo ? SRNStepInfo(i) : ""),
       q: txt(s.querySelector(".co-next, .sn-next")),
       next: nx ? nx.dataset.name || txt(nx.querySelector("h1,h2")) : "",
       title: document.title,
@@ -274,6 +277,7 @@
       open: P.classList.contains("open"),
       notes: NOTES[i],
       acts: window.SRNActions ? SRNActions.list(s) : null,
+      late: +(P.dataset.late || 0) || undefined,
     };
     var key = JSON.stringify(msg);
     if (!force && key === last) return;
