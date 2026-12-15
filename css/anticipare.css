@@ -512,11 +512,14 @@ h2 {
 }
 
 /* ---------- meme-urile ---------- */
+/* meme-ul: text sus, GIF-ul întreg (fără crop), text jos; textul nu stă niciodată peste GIF */
 .meme {
   --mw: 320px;
   z-index: 30;
+  display: flex;
+  flex-direction: column;
   width: var(--mw);
-  height: var(--mw);
+  margin: 0;
   border: calc(var(--mw) * 0.035) solid #fff;
   border-radius: calc(var(--mw) * 0.08);
   overflow: hidden;
@@ -524,9 +527,33 @@ h2 {
   box-shadow:
     0 30px 60px -24px rgba(20, 14, 40, 0.45),
     0 6px 14px -6px rgba(20, 14, 40, 0.2);
+  isolation: isolate;
 }
 
-.meme .gif,
+.meme .gif {
+  order: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--mw) * 0.84);
+  object-fit: contain;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.meme:not(.has-gif) .gif {
+  display: none;
+}
+
+/* fără internet și fără fișier local: rămâne doar textul, pe culoarea meme-ului */
+.meme.no-gif::after {
+  content: "";
+  order: 2;
+  height: calc(var(--mw) * 0.36);
+  background: rgba(17, 17, 19, 0.08);
+}
+
 .gb .gif {
   position: absolute;
   inset: 0;
@@ -541,37 +568,28 @@ h2 {
   opacity: 1;
 }
 
-/* fără internet și fără fișier local: rămâne doar textul, pe culoarea meme-ului */
-.meme:not(.has-gif) .mt {
-  top: 18%;
-}
-
-.meme:not(.has-gif) .mb {
-  bottom: 18%;
+/* pisica „zburătoare” stă jos în cadru */
+.gb[data-gif="ring5"] .gif {
+  object-position: 50% 80%;
 }
 
 .meme figcaption {
-  position: absolute;
-  left: 5%;
-  right: 5%;
-  z-index: 2;
-  color: #fff;
+  padding: 0.42em 0.5em 0.46em;
+  color: var(--ink);
   font-family: var(--meme);
-  font-size: calc(var(--mw) * 0.082);
-  line-height: 1.04;
+  font-size: calc(var(--mw) * 0.072);
+  line-height: 1.06;
   text-align: center;
   text-transform: uppercase;
-  -webkit-text-stroke: 0.17em #000;
-  paint-order: stroke fill;
   text-wrap: balance;
 }
 
 .meme .mt {
-  top: 5%;
+  order: 1;
 }
 
 .meme .mb {
-  bottom: 5%;
+  order: 3;
 }
 
 /* ---------- bulele cu GIF-uri (slide-ul 2) ---------- */
@@ -689,7 +707,7 @@ h2 {
 #an-nebun .meme {
   --mw: 330px;
   left: 1480px;
-  top: 600px;
+  bottom: 150px;
 }
 
 /* =================== 3 / DESPRE MINE =================== */
@@ -1038,7 +1056,7 @@ h2 {
 .era .meme {
   --mw: 300px;
   left: 1570px;
-  top: 680px;
+  bottom: 100px;
 }
 
 .e-tl {
@@ -1122,7 +1140,7 @@ h2 {
 #an-reteta .meme {
   --mw: 290px;
   left: 1500px;
-  top: 600px;
+  bottom: 190px;
 }
 
 .marq {
@@ -1268,7 +1286,7 @@ h2 {
 #an-cinema .meme {
   --mw: 300px;
   left: 1540px;
-  top: 640px;
+  bottom: 140px;
 }
 
 /* =================== 12 / TEHNOLOGIE =================== */
@@ -1402,7 +1420,7 @@ h2 {
 #an-tech .meme {
   --mw: 300px;
   left: 1560px;
-  top: 600px;
+  bottom: 180px;
 }
 
 /* =================== 13 / MUZICĂ =================== */
@@ -1544,7 +1562,7 @@ h2 {
 #an-muzica .meme {
   --mw: 290px;
   left: 1440px;
-  top: 690px;
+  bottom: 100px;
 }
 
 /* =================== 14 / ȘANSA =================== */
@@ -1617,7 +1635,7 @@ h2 {
 #an-sansa .meme {
   --mw: 290px;
   left: 1560px;
-  top: 470px;
+  bottom: 320px;
 }
 
 .s-me {
@@ -1709,7 +1727,7 @@ h2 {
 #an-culise .meme {
   --mw: 270px;
   left: 1610px;
-  top: 560px;
+  bottom: 250px;
 }
 
 /* =================== 16 / FINAL =================== */
