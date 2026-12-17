@@ -14,17 +14,17 @@ window.AN_GIFS = {
   ring6: "gT8zr4IEBl6eLp6lET", // pisica care sare pe rafturi
 
   // meme-urile
-  nebun: "iqzp1pBJtNQUU", // „Eu, înainte de o idee nebună / Ce poate să meargă prost?”: pisica sare și cade
-  eu: "7NoNw4pMNTvgc", // „Eu la 3 noaptea / Încă un slide și mă culc”: pisica la laptop
-  era1: "2A3dXPpN6gqTGMatfY", // „Orice culoare vrei / atâta timp cât e neagră”: Ford de epocă (Arhivele Naționale SUA)
-  era2: "NhkMeVafqPkPK", // „Cel mai bun produs din lume / dar nu ajunge nici până la Orhei”: câinele călare pe țestoasă
-  era3: "1RpVCiRh5zzaJMa5sA", // „1999: Ai email? / Da, am și dial-up”: calculatorul retro
-  era4: "HYhn2apjEJhOCIOibB", // „Vorbești o dată de adidași / Algoritmul…”: câinele care se uită suspicios
-  era5: "Qu10q8QxXtHkA73aCo", // „Nu știu ce vreau / Știu eu. Ți l-am și făcut.”: pisica-vrăjitor la tastatură
-  reteta: "16StbF7VCSw6Y", // „Rețeta pentru 2026 / (nu există)”: câinele care înclină capul
-  cinema: "Cdkk6wFFqisTe", // „Știu cum se termină / Eu, la final:”: pisica șocată
-  tech: "3o7btSzFewnrEOAnXq", // „Vrem butoane mai mari / Scoatem butoanele”: pisoiul care se joacă pe ecran
-  muzica: "b7hGTsG9or8uCP838h", // „Piesa are 4 minute / Ai 7 secunde”: pisoiul care mieună nerăbdător
-  sansa: "kDXooXwII3A6aljyLa", // „Fabrica ta în 2026 / un laptop cu 12% baterie”: bateria descărcată
-  aha: "11ce0E8wJ62q3K", // „E doar un ice-breaker / Voi acum: antreprenori”: câinele cu ochelari de soare
+  nebun: "iqzp1pBJtNQUU", // „Mama: Doar să nu faci prostii / Eu, 5 minute mai târziu”: pisica sare și cade
+  eu: "7NoNw4pMNTvgc", // „Azi mă culc devreme / Tot eu, la 3:47, în Figma”: pisica la laptop
+  era1: "rCxogJBzaeZuU", // „Clientul, în 1910: Se poate și roșie? / Fabrica:”: pisica dă din cap că nu
+  era2: "NhkMeVafqPkPK", // „Curierul: Ajunge mâine / Coletul, pe drum spre Orhei”: câinele călare pe țestoasă
+  era3: "1RpVCiRh5zzaJMa5sA", // „Mama, în 2003: Ieși de pe internet, vreau să sun!”: calculatorul retro
+  era4: "HYhn2apjEJhOCIOibB", // „Zic o dată adidași lângă telefon / Instagramul, după 5 secunde”: câinele suspicios
+  era5: "Qu10q8QxXtHkA73aCo", // „Clientul: Încă nu știu ce vreau / Startup-ul din era anticipării”: pisica-vrăjitor
+  reteta: "16StbF7VCSw6Y", // „Bunica: Pui după ochi / Eu, în 2026, fără rețetă”: câinele care înclină capul
+  cinema: "Cdkk6wFFqisTe", // „În minutul 20: Știu cum se termină / Eu, la final”: pisica șocată
+  tech: "3o7btSzFewnrEOAnXq", // „Telefon fără butoane? / Toată lumea, un an mai târziu”: pisoiul pe ecran
+  muzica: "b7hGTsG9or8uCP838h", // „Piesa: intro de 40 de secunde / Eu, la secunda 3”: pisoiul care zice stop
+  sansa: "kDXooXwII3A6aljyLa", // „Toată fabrica mea în 2026 / un laptop cu 12% baterie”: bateria descărcată
+  aha: "11ce0E8wJ62q3K", // „Voi la 10:00: E doar o sesiune LTTi / Voi la 10:18”: câinele cu ochelari de soare
 };

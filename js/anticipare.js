@@ -436,6 +436,10 @@
       { x: 0, y: 0, rotation: function (j) { return j ? 3 : -4; }, autoAlpha: 1, duration: 1.2, ease: "power3.out", stagger: 0.22 },
       0.5,
     );
+    // poza lui Sorin cade ca un polaroid lipit pe masă
+    var pic = $(".me-pic", s);
+    tl.fromTo(pic, { autoAlpha: 0, y: -260, rotation: -24 }, { autoAlpha: 1, y: 0, rotation: 5, duration: 1.1, ease: "back.out(1.5)" }, 0.9);
+    idle.push(gsap.to(pic, { rotation: 3, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.2 }));
     tl.fromTo(caps, { autoAlpha: 0, scale: 0.4, rotation: -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.4)", stagger: 0.2 }, 1.5);
     idle.push(gsap.to(cards, { y: "-=12", duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.5, delay: 2 }));
     // cursorul „Sorin” arată întâi spre ARSENI, apoi spre MEDIYEAH
@@ -450,6 +454,25 @@
     var m = $(".meme", s);
     gsap.set(m, { autoAlpha: 0 });
     return { tl: tl, idle: idle, steps: [gsap.timeline({ paused: true }).add(slap(m))] };
+  };
+
+  // obiectivele sesiunii: trei carduri aruncate pe masă + traseul
+  A["an-obiective"] = function (s) {
+    var tl = gsap.timeline(),
+      idle = [];
+    var cards = $$(".ob-c", s);
+    tl.add(fadeUp($(".ob-lbl", s), 16), 0.05);
+    tl.add(rise($(".ob-h", s)), 0.1);
+    tl.fromTo(
+      cards,
+      { autoAlpha: 0, y: 320, rotation: function (j) { return [16, -12, 14][j]; } },
+      { autoAlpha: 1, y: 0, rotation: function (j) { return [-3, 2, -2][j]; }, duration: 0.9, ease: "back.out(1.5)", stagger: 0.16 },
+      0.5,
+    );
+    tl.fromTo($$(".ob-c b", s), { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out", stagger: 0.16 }, 0.8);
+    tl.fromTo($$(".ob-path > *", s), { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: "power3.out", stagger: 0.08 }, 1.5);
+    idle.push(gsap.to(cards, { y: "-=8", duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.4, delay: 2.2 }));
+    return { tl: tl, idle: idle };
   };
 
   A["an-ere"] = function (s, c) {
@@ -761,6 +784,25 @@
       return st;
     });
     return { tl: tl, idle: idle, steps: steps };
+  };
+
+  // finalul poveștii ARSENI: cardul brandbook-ului vine pe masă, apoi mesajul cheie
+  A["an-poveste"] = function (s) {
+    var tl = gsap.timeline(),
+      idle = [];
+    var card = $(".pv-card", s),
+      cur = $(".cur", s),
+      key = $(".pv-key", s);
+    gsap.set(key, { autoAlpha: 0 });
+    tl.add(fadeUp($(".pv-lbl", s), 16), 0.05);
+    tl.add(rise($(".pv-h", s)), 0.1);
+    tl.fromTo(card, { autoAlpha: 0, x: 700, y: 140, rotation: 22 }, { autoAlpha: 1, x: 0, y: 0, rotation: -3, duration: 1.2, ease: "power3.out" }, 0.4);
+    tl.fromTo($(".pv-chip", s), { autoAlpha: 0, scale: 0.4, rotation: -10 }, { autoAlpha: 1, scale: 1, rotation: -2, duration: 0.6, ease: "back.out(2.4)" }, 1.2);
+    idle.push(gsap.to(card, { y: "-=12", duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.8 }));
+    cursor(tl, idle, cur, { x: card.offsetLeft + 500, y: card.offsetTop + 290 }, [2100, 900], 1.6);
+    var st = gsap.timeline({ paused: true });
+    st.fromTo(key, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0).add(read(key, 1.4), 0);
+    return { tl: tl, idle: idle, steps: [st] };
   };
 
   A["an-final"] = function (s) {

@@ -259,6 +259,19 @@ h1 {
   font-size: 14.5px;
 }
 
+.n-tip {
+  border-left: 3px solid #ffd84a;
+  padding-left: 12px;
+  color: #ffe7a1;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.n-tip::before {
+  content: "Sfat: ";
+  font-weight: 800;
+}
+
 .n-go {
   color: var(--mute);
   font-style: italic;

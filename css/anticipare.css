@@ -828,9 +828,118 @@ h2 {
 }
 
 #an-eu .meme {
-  --mw: 300px;
-  left: 1580px;
-  top: 150px;
+  --mw: 270px;
+  left: 760px;
+  bottom: 36px;
+}
+
+/* poza ta, ca un polaroid lipit lângă brandbook-uri */
+.me-pic {
+  z-index: 7;
+  left: 1552px;
+  top: 92px;
+  width: 316px;
+  margin: 0;
+  padding: 14px 14px 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 30px 60px -24px rgba(20, 14, 40, 0.45),
+    0 0 0 1.5px rgba(17, 17, 19, 0.08);
+}
+
+.me-pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.me-pic figcaption {
+  padding: 10px 4px 14px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* =================== OBIECTIVELE SESIUNII =================== */
+.ob-lbl {
+  left: 120px;
+  top: 190px;
+}
+
+.ob-h {
+  left: 120px;
+  top: 232px;
+  width: 1700px;
+  font-size: 124px;
+  line-height: 1;
+}
+
+.ob-c {
+  left: var(--x);
+  top: 450px;
+  width: 520px;
+  height: 360px;
+  padding: 34px 38px;
+  border: 2px solid var(--ink);
+  border-radius: 40px;
+  background: var(--c);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.ob-c .num {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.ob-c b {
+  display: block;
+  margin-top: 26px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.ob-c p {
+  position: absolute;
+  left: 38px;
+  right: 38px;
+  bottom: 34px;
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.ob-path {
+  left: 120px;
+  top: 900px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.ob-path span {
+  padding: 10px 24px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.ob-path i {
+  color: var(--gray);
+  font-style: normal;
 }
 
 /* =================== 4 / CELE 5 ERE =================== */
@@ -1728,6 +1837,61 @@ h2 {
   --mw: 270px;
   left: 1610px;
   bottom: 250px;
+}
+
+/* =================== FINALUL POVEȘTII =================== */
+.pv-lbl {
+  left: 120px;
+  top: 190px;
+}
+
+.pv-h {
+  left: 120px;
+  top: 236px;
+  width: 980px;
+  font-size: 112px;
+  line-height: 1.02;
+}
+
+.pv-chip {
+  left: 120px;
+  top: 560px;
+  margin: 0;
+  padding: 10px 22px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff700;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pv-card {
+  z-index: 5;
+  left: 1170px;
+  top: 220px;
+  width: 640px;
+  margin: 0;
+}
+
+.pv-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  box-shadow:
+    0 40px 80px -36px rgba(20, 14, 40, 0.55),
+    0 0 0 1.5px rgba(17, 17, 19, 0.08);
+}
+
+.pv-key {
+  left: 120px;
+  top: 720px;
+  width: 1680px;
+  margin: 0;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
 }
 
 /* =================== 16 / FINAL =================== */
