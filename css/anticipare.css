@@ -669,6 +669,7 @@ h2 {
   right: 0;
   top: 170px;
   text-align: center;
+  text-transform: none; /* „LTTi Exam” se scrie exact așa */
 }
 
 .t-h {
@@ -821,19 +822,20 @@ h2 {
 /* cele două brandbook-uri, ca două carduri aruncate pe masă */
 .bbk {
   z-index: 5;
-  width: 620px;
+  width: 540px;
   margin: 0;
 }
 
+/* în trepte, fără să se acopere: ARSENI sus-stânga, MEDIYEAH jos-dreapta */
 .bbk[data-k="arseni"] {
-  left: 1000px;
-  top: 440px;
+  left: 970px;
+  top: 406px;
 }
 
 .bbk[data-k="mediyeah"] {
   z-index: 6;
-  left: 1250px;
-  top: 672px;
+  left: 1330px;
+  top: 728px;
 }
 
 .bbk[data-k="mediyeah"] figcaption {
@@ -868,7 +870,7 @@ h2 {
 
 #an-eu .meme {
   --mw: 270px;
-  left: 760px;
+  left: 560px;
   bottom: 36px;
 }
 
@@ -904,7 +906,7 @@ h2 {
 .mdy-logo {
   position: absolute;
   left: 15%;
-  top: 25%;
+  top: 28%;
   width: 70%;
   --g: 1.6%;
   --dot: #a98bff;
@@ -949,7 +951,6 @@ h2 {
   animation: glB 0.52s steps(1) both;
 }
 
-.mdy-bb,
 .mdy-yeah {
   position: absolute;
   bottom: 7%;
@@ -957,14 +958,6 @@ h2 {
   font-weight: 400;
   line-height: 0.95;
   text-transform: uppercase;
-}
-
-.mdy-bb {
-  left: 4%;
-  font-size: 46px;
-}
-
-.mdy-yeah {
   right: 4%;
   color: #a98bff;
   font-size: 22px;
@@ -2157,8 +2150,15 @@ h2 {
 }
 
 /* =================== butonul telecomenzii =================== */
+/* ascuns: telecomanda se deschide cu tasta T */
 html.an .rm-btn {
-  border-color: var(--line);
+  display: none !important;
+}
+
+/* pe ecran complet dispar butoanele PDF și ecran complet */
+html.an.is-fs .hud-pdf,
+html.an.is-fs .hud-fs {
+  display: none;
 }
 
 /* ---------- PDF: o pagină pentru fiecare slide ---------- */

@@ -399,7 +399,6 @@
     gsap.set(sc, { left: r.x - 44, top: r.y - 10, width: r.w + 88, height: r.h + 26 });
     var bubs = $$(".gb", s),
       pills = $$(".pill", s);
-    tl.add(fadeUp($(".n-lbl", s), 16), 0.05);
     tl.add(rise($(".n-h", s)), 0.12);
     tl.add(draw($("path", sc), 0.9), 1.1);
     tl.fromTo(bubs, { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.9, ease: "back.out(1.9)", stagger: { each: 0.1, from: "random" } }, 0.5);
@@ -422,7 +421,6 @@
       cards = $$(".bbk", s),
       caps = $$(".bbk figcaption", s),
       cur = $(".cur", s);
-    tl.add(fadeUp($(".e-lbl", s), 16), 0.05);
     tl.add(rise($(".e-h", s)), 0.1);
     rows.forEach(function (li, j) {
       var t0 = 0.6 + j * 0.2;
@@ -433,7 +431,7 @@
     tl.fromTo(
       cards,
       { x: 900, y: 260, rotation: function (j) { return j ? 28 : 18; }, autoAlpha: 0 },
-      { x: 0, y: 0, rotation: function (j) { return j ? 3 : -4; }, autoAlpha: 1, duration: 1.2, ease: "power3.out", stagger: 0.22 },
+      { x: 0, y: 0, rotation: function (j) { return j ? 2 : -3; }, autoAlpha: 1, duration: 1.2, ease: "power3.out", stagger: 0.22 },
       0.5,
     );
     // poza lui Sorin cade ca un polaroid lipit pe masă
@@ -441,10 +439,13 @@
     tl.fromTo(pic, { autoAlpha: 0, y: -260, rotation: -24 }, { autoAlpha: 1, y: 0, rotation: 5, duration: 1.1, ease: "back.out(1.5)" }, 0.9);
     idle.push(gsap.to(pic, { rotation: 3, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.2 }));
     tl.fromTo(caps, { autoAlpha: 0, scale: 0.4, rotation: -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.4)", stagger: 0.2 }, 1.5);
-    idle.push(gsap.to(cards, { y: "-=12", duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.5, delay: 2 }));
+    // plutesc împreună, ca să nu se apropie unul de altul
+    idle.push(gsap.to(cards, { y: "-=10", duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 }));
     // cursorul „Sorin” arată întâi spre ARSENI, apoi spre MEDIYEAH
-    var pa = { x: cards[0].offsetLeft + 560, y: cards[0].offsetTop + 120 },
-      pm = { x: cards[1].offsetLeft + 420, y: cards[1].offsetTop + 286 };
+    var c0 = cards[0],
+      c1 = cards[1],
+      pa = { x: c0.offsetLeft + c0.offsetWidth * 0.88, y: c0.offsetTop + c0.offsetWidth * 0.2 },
+      pm = { x: c1.offsetLeft + c1.offsetWidth * 0.62, y: c1.offsetTop + c1.offsetWidth * 0.4 };
     cursor(tl, idle, cur, pa, [2100, 120], 1.4);
     tl.add(function () {
       gsap.killTweensOf(cur);
@@ -461,7 +462,6 @@
     var tl = gsap.timeline(),
       idle = [];
     var cards = $$(".ob-c", s);
-    tl.add(fadeUp($(".ob-lbl", s), 16), 0.05);
     tl.add(rise($(".ob-h", s)), 0.1);
     tl.fromTo(
       cards,
@@ -482,7 +482,6 @@
       yrs = $$(".r-slot b", s);
     gsap.set(cards, { rotation: function (j) { return [-4, 3, -2, 4, -3][j]; } });
     $$(".acard-in", s).forEach(function (ci) { gsap.set(ci, { rotationY: 180 }); });
-    tl.add(fadeUp($(".r-lbl", s), 16), 0.05);
     tl.add(rise($(".r-h", s)), 0.12);
     tl.add(draw($(".r-line path", s), 1.4), 0.6);
     var fresh = cards.filter(function (k) { return !c.flipped[k.dataset.flipId]; });
@@ -575,7 +574,6 @@
     gsap.set(cards, { rotation: function (j) { return [-3, 2, -2, 3, -4][j]; } });
     $$(".acard-in", s).forEach(function (ci) { gsap.set(ci, { rotationY: 0 }); });
     gsap.set([punch, m, mq], { autoAlpha: 0 });
-    tl.add(fadeUp($(".rc-lbl", s), 14), 0.05);
     tl.add(rise($(".rc-h", s)), 0.1);
     var fresh = cards.filter(function (k) { return !c.flipped[k.dataset.flipId]; });
     tl.fromTo(fresh, { x: -1500, rotation: -30 }, { x: 0, rotation: function (j) { return [-3, 2, -2, 3, -4][cards.indexOf(fresh[j])]; }, duration: 1.2, ease: "power4.out", stagger: { each: 0.08, from: "end" } }, 0.25);
@@ -610,7 +608,6 @@
     gsap.set(run, { autoAlpha: 1, scale: 1 });
     mid.textContent = "Hero’s Journey";
     $$("circle", hj).forEach(function (ci) { ci.classList.remove("on"); });
-    tl.add(fadeUp($(".c-lbl", s), 14), 0.05);
     tl.add(rise($(".c-h", s)), 0.1);
     tl.fromTo(ask, { autoAlpha: 0, scale: 0.9, rotation: -2 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.6)" }, 0.7);
     tl.add(read($("p", ask), 1.6), 0.9);
@@ -668,7 +665,6 @@
     gsap.set([pio, m], { autoAlpha: 0 });
     gsap.set(an, { display: "none" });
     gsap.set(ty, { display: "flex" });
-    tl.add(fadeUp($(".tc-lbl", s), 14), 0.05);
     tl.add(rise($(".tc-h", s)), 0.1);
     tl.add(fadeUp($(".chat .chat-k", s), 14), 0.5);
     tl.fromTo(q, { autoAlpha: 0, scale: 0.6, transformOrigin: "0% 100%" }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 0.7);
@@ -710,7 +706,6 @@
     gsap.set([ph, mn, m], { autoAlpha: 0 });
     s._loops = false;
     t.textContent = "0:00";
-    tl.add(fadeUp($(".m-lbl", s), 14), 0.05);
     tl.add(rise($(".m-h", s)), 0.1);
     tl.fromTo(radio, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.5);
     tl.add(draw($$(".radio .ic > *", s), 1, 0.06), 0.8);
@@ -746,7 +741,6 @@
     gsap.set([nw, m, me], { autoAlpha: 0 });
     gsap.set(strikes, { drawSVG: "0%" });
     gsap.set($$("b", s), { opacity: 1 });
-    tl.add(fadeUp($(".s-lbl", s), 14), 0.05);
     tl.add(rise($(".s-h", s)), 0.1);
     tl.add(fadeUp($(".s-old .lbl", s), 14), 0.5);
     tl.fromTo(old, { autoAlpha: 0, x: -80 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: "power3.out", stagger: 0.15 }, 0.6);
@@ -794,7 +788,6 @@
       cur = $(".cur", s),
       key = $(".pv-key", s);
     gsap.set(key, { autoAlpha: 0 });
-    tl.add(fadeUp($(".pv-lbl", s), 16), 0.05);
     tl.add(rise($(".pv-h", s)), 0.1);
     tl.fromTo(card, { autoAlpha: 0, x: 700, y: 140, rotation: 22 }, { autoAlpha: 1, x: 0, y: 0, rotation: -3, duration: 1.2, ease: "power3.out" }, 0.4);
     tl.fromTo($(".pv-chip", s), { autoAlpha: 0, scale: 0.4, rotation: -10 }, { autoAlpha: 1, scale: 1, rotation: -2, duration: 0.6, ease: "back.out(2.4)" }, 1.2);
@@ -947,6 +940,7 @@
     hudN.textContent = pad(cur + 1) + "/" + pad(N);
     gsap.to(hudBar, { width: ((cur + 1) / N) * 100 + "%", duration: 0.8, ease: "power3.inOut" });
     var sec = slides[cur].dataset.sec || "";
+    hudSec.style.textTransform = slides[cur].hasAttribute("data-keep-case") ? "none" : "";
     gsap.to(hudSec, { duration: 0.7, scrambleText: { text: sec, chars: "abcdefghijklmnopqrstuvwxyz", speed: 0.6 } });
   }
   function next() {
@@ -975,6 +969,16 @@
     blank.hidden = false;
     blank.classList.toggle("white", kind === "white");
   }
+  // pe ecran complet (din buton, din F sau din meniul browserului) ascundem butoanele din colț
+  function markFs() {
+    var api = !!(document.fullscreenElement || document.webkitFullscreenElement),
+      whole = window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2;
+    document.documentElement.classList.toggle("is-fs", api || whole);
+  }
+  document.addEventListener("fullscreenchange", markFs);
+  document.addEventListener("webkitfullscreenchange", markFs);
+  addEventListener("resize", markFs);
+  markFs();
   function fullscreen(force) {
     var fs = document.fullscreenElement || document.webkitFullscreenElement;
     if (fs && !force) {
