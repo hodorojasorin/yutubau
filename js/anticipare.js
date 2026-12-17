@@ -113,7 +113,7 @@
     el.style.setProperty("--c", e.c);
     el.style.setProperty("--pat", e.pat);
     el.innerHTML =
-      '<div class="acard-in"><div class="cf"><span class="cf-y">' + yr + '</span><span class="cf-n">(' + pad(k + 1) + ')</span>' +
+      '<div class="acard-in"><div class="cf"><span class="cf-y">' + yr + '</span>' +
       '<svg class="doodle" viewBox="0 0 120 120">' + IC[e.ic] + '</svg><span class="cf-t">' + e.n + "</span></div>" +
       '<div class="cb"><i>' + yr + "</i><b>?</b><span>ghiciți</span></div></div>";
     gsap.set($(".acard-in", el), { rotationY: el.classList.contains("back") ? 180 : 0 });
@@ -291,7 +291,7 @@
     var w = split(el).words;
     return gsap.fromTo(
       w,
-      { yPercent: 115, rotation: 5 },
+      { yPercent: 145, rotation: 5 },
       { yPercent: 0, rotation: 0, duration: 1, ease: "power4.out", stagger: d || 0.045 },
     );
   }

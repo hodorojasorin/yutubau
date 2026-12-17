@@ -259,6 +259,13 @@ h2 {
   letter-spacing: -0.045em;
 }
 
+/* SplitText pune fiecare rând al titlurilor într-o mască (overflow: clip).
+   Masca are puțin loc în plus sus și jos, ca să nu taie „g”, „ș”, „ț”, virgula sau „Î”. */
+.ln-mask {
+  padding: 0.14em 0 0.24em;
+  margin: -0.14em 0 -0.24em;
+}
+
 .ser {
   font-family: var(--serif);
   font-style: italic;
@@ -734,9 +741,7 @@ h2 {
 .e-rows li {
   position: relative;
   display: grid;
-  grid-template-columns: 90px 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 10px;
+  grid-template-columns: 1fr;
   padding: 26px 0;
 }
 
@@ -750,14 +755,6 @@ h2 {
   background: var(--ink);
   transform-origin: left;
   transform: scaleX(var(--ln, 1));
-}
-
-.e-rows .num {
-  grid-row: span 2;
-  color: var(--gray);
-  font-size: 22px;
-  font-weight: 600;
-  padding-top: 8px;
 }
 
 .e-rows b {
@@ -882,16 +879,9 @@ h2 {
   box-shadow: 10px 10px 0 var(--ink);
 }
 
-.ob-c .num {
-  display: block;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
 .ob-c b {
   display: block;
-  margin-top: 26px;
+  margin-top: 6px;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
