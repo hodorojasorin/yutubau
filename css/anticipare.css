@@ -576,14 +576,16 @@ h2 {
   isolation: isolate;
 }
 
+/* GIF-ul umple cadrul: dacă e mai înalt decât cadrul, se taie sus și jos, fără benzi negre */
 .meme .gif {
   order: 2;
   display: block;
   width: 100%;
   height: auto;
   max-height: calc(var(--mw) * 0.84);
-  object-fit: contain;
-  background: var(--ink);
+  object-fit: cover;
+  object-position: 50% 40%;
+  background: transparent;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
