@@ -1012,7 +1012,8 @@
       var isV = v.tagName === "VIDEO",
         w = isV ? v.videoWidth : v.width,
         h = isV ? v.videoHeight : v.height;
-      if (!w || !h || (isV && v.readyState < 2)) {
+      // animația ARSENI intră în PDF cu coperta brandbook-ului, nu cu un cadru la întâmplare
+      if (!w || !h || (isV && v.readyState < 2) || v.classList.contains("bbk-v")) {
         var poster = isV && v.getAttribute("poster");
         if (!poster) return t.remove();
         var im = new Image();
