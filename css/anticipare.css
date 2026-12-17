@@ -197,6 +197,22 @@ html.an body {
   cursor: pointer;
 }
 
+.hud-pdf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 16px 0 13px;
+  border: 0;
+  border-radius: 21px;
+  background: var(--soft);
+  color: var(--ink);
+  font: 700 15px/1 var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.hud-pdf svg,
 .hud-fs svg {
   width: 20px;
   height: 20px;
@@ -2141,4 +2157,73 @@ h2 {
 /* =================== butonul telecomenzii =================== */
 html.an .rm-btn {
   border-color: var(--line);
+}
+
+/* ---------- PDF: o pagină pentru fiecare slide ---------- */
+#pdf-pages {
+  display: none;
+}
+
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  html.an,
+  html.an body {
+    width: 1920px;
+    height: auto;
+    overflow: visible;
+  }
+
+  html.an body > :not(#pdf-pages):not(svg) {
+    display: none !important;
+  }
+
+  html.an * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #pdf-pages {
+    display: block;
+  }
+
+  .pdf-pg {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .pdf-pg:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .pdf-pg .stage {
+    position: absolute;
+    transform: none !important;
+  }
+
+  /* fața cardului fără 3D și fără granulație (granulația face PDF-ul uriaș) */
+  .pdf-pg .acard-in {
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .pdf-pg .cf,
+  .pdf-pg .cb {
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+
+  .pdf-pg .cf::after,
+  .pdf-pg .cb::after {
+    display: none;
+  }
 }

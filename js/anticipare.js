@@ -870,7 +870,8 @@
   }
 
   // ---------- motorul: slide-ul curent, pașii, trecerile ----------
-  var cur = -1,
+  var exporting = false,
+    cur = -1,
     maxStep = slides.map(function (s) {
       return +(s.dataset.steps || 0);
     }),
@@ -901,7 +902,7 @@
           return ids.indexOf(c.dataset.flipId) > -1;
         })
       : [];
-    var state = oldCards.length ? Flip.getState(oldCards) : null,
+    var state = oldCards.length && !exporting ? Flip.getState(oldCards) : null,
       flipped = {};
     oldCards.forEach(function (c) {
       flipped[c.dataset.flipId] = true;
@@ -995,6 +996,124 @@
       fullscreen();
       fsBtn.blur();
     });
+
+  // ---------- PDF: fiecare slide pe o pagină, așa cum arată la final ----------
+  var PDF_TITLE = "Creativitatea în era anticipării - Sorin Hodoroja",
+    pageTitle = document.title,
+    pdfBox = null;
+  // un video (GIF-ul) se copiază în PDF ca un cadru oprit
+  function freezeMedia(from, to) {
+    var a = $$("video, canvas", from),
+      b = $$("video, canvas", to);
+    a.forEach(function (v, i) {
+      var t = b[i];
+      if (!t) return;
+      if (v.classList.contains("confetti")) return t.remove();
+      var isV = v.tagName === "VIDEO",
+        w = isV ? v.videoWidth : v.width,
+        h = isV ? v.videoHeight : v.height;
+      if (!w || !h || (isV && v.readyState < 2)) {
+        var poster = isV && v.getAttribute("poster");
+        if (!poster) return t.remove();
+        var im = new Image();
+        im.src = poster;
+        im.className = v.className;
+        im.setAttribute("style", v.getAttribute("style") || "");
+        return t.replaceWith(im);
+      }
+      var c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      c.className = v.className;
+      c.setAttribute("style", v.getAttribute("style") || "");
+      try {
+        c.getContext("2d").drawImage(v, 0, 0, w, h);
+      } catch (e) {}
+      t.replaceWith(c);
+    });
+  }
+  // termină tot ce se mișcă (în afară de buclele infinite)
+  function finishTweens() {
+    for (var r = 0; r < 3; r++)
+      gsap.globalTimeline.getChildren(true, true, false).forEach(function (t) {
+        if (t.repeat() !== -1 && t.progress() < 1) t.progress(1);
+      });
+  }
+  function buildPdf() {
+    if (pdfBox) return;
+    var keep = { cur: Math.max(cur, 0), step: step[Math.max(cur, 0)] };
+    exporting = true;
+    pdfBox = document.createElement("div");
+    pdfBox.id = "pdf-pages";
+    slides.forEach(function (s, i) {
+      go(i, true);
+      if (live.tl) live.tl.progress(1);
+      live.steps.forEach(function (t) {
+        t.progress(1);
+      });
+      [].concat(live.idle || []).forEach(function (t) {
+        if (t) t.kill();
+      });
+      finishTweens();
+      var k = s.cloneNode(true);
+      k.classList.add("on");
+      k.style.visibility = "visible";
+      k.style.opacity = "1";
+      $$(".glitching", k).forEach(function (e) {
+        e.classList.remove("glitching");
+      });
+      // cardurile întoarse: la tipar 3D-ul nu ține, așa că păstrăm doar fața care se vede
+      var ins = $$(".acard-in", s);
+      $$(".acard-in", k).forEach(function (ci, j) {
+        var r = (((gsap.getProperty(ins[j], "rotationY") || 0) % 360) + 360) % 360,
+          front = r < 90 || r > 270,
+          hide = $(front ? ".cb" : ".cf", ci);
+        if (hide) hide.remove();
+        ci.style.transform = "none";
+      });
+      // odometrul: la tipar banda de cifre nu se taie, așa că rămâne doar cifra finală
+      $$(".odo .dg", k).forEach(function (d) {
+        d.innerHTML = "<span><i>" + d.dataset.d + "</i></span>";
+      });
+      freezeMedia(s, k);
+      var pg = document.createElement("div"),
+        st = document.createElement("div");
+      pg.className = "pdf-pg";
+      st.className = "stage pdf-st";
+      st.appendChild(k);
+      pg.appendChild(st);
+      pdfBox.appendChild(pg);
+    });
+    // înapoi unde erai, cu aceiași pași
+    go(keep.cur === 0 ? 1 : 0);
+    go(keep.cur);
+    for (var j = 0; j < keep.step; j++) if (live.steps[j]) live.steps[j].progress(1);
+    step[cur] = keep.step;
+    exporting = false;
+    document.body.appendChild(pdfBox);
+    document.title = PDF_TITLE;
+  }
+  function dropPdf() {
+    if (pdfBox) pdfBox.remove();
+    pdfBox = null;
+    document.title = pageTitle;
+  }
+  function savePdf() {
+    buildPdf();
+    var wait = $$("img", pdfBox).map(function (im) {
+      return im.decode ? im.decode().catch(function () {}) : null;
+    });
+    Promise.all(wait).then(function () {
+      setTimeout(function () {
+        window.print();
+      }, 80);
+    });
+  }
+  // și Cmd+P dă tot PDF-ul cu toate slide-urile
+  addEventListener("beforeprint", buildPdf);
+  addEventListener("afterprint", dropPdf);
+  var pdfBtn = $("#hud-pdf");
+  if (pdfBtn) pdfBtn.addEventListener("click", savePdf);
 
   // ---------- MEDIYEAH: glitch-ul de pe site, din când în când ----------
   $$(".mdy-logo").forEach(function (w) {
@@ -1103,7 +1222,7 @@
   window.SRNGo = function (i) {
     go(i);
   };
-  window.AN = { go: go, next: next, prev: prev, slides: slides, state: function () { return { cur: cur, step: step[cur] }; } };
+  window.AN = { go: go, next: next, prev: prev, slides: slides, pdf: { build: buildPdf, drop: dropPdf, save: savePdf }, state: function () { return { cur: cur, step: step[cur] }; } };
 
   // ---------- cronometrul: pornește la primul click, portocaliu la 16 min, roșu la 18 ----------
   var recBtn = $("#sn-rec"),
