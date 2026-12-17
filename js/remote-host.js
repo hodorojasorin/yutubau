@@ -76,7 +76,7 @@
   });
   addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("input,textarea")) return;
-    if (e.key === "t" || e.key === "T") modal.hidden ? openModal() : closeModal();
+    if (e.key === "t" || e.key === "T" || e.code === "KeyT") modal.hidden ? openModal() : closeModal();
     else if (e.key === "Escape" && !modal.hidden) {
       e.stopImmediatePropagation();
       closeModal();
@@ -147,7 +147,7 @@
     if (!bus) return;
     if (on) status("Telefonul e conectat", "ok");
     else if (bus.mode === "none") status("Serverul de pe laptop nu e pornit", "err");
-    else if (bus.online()) status("Gata · " + reachTxt, "");
+    else if (bus.online()) status("Gata, " + reachTxt, "");
     else status(noNet > 1 ? "Serverul s-a oprit? Rulează npm start" : "Se conectează…", noNet > 1 ? "err" : "");
   }
   setInterval(function () {

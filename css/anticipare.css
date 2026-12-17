@@ -184,6 +184,29 @@ html.an body {
   cursor: pointer;
 }
 
+.hud-fs {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hud-fs svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hud-tc i {
   width: 9px;
   height: 9px;
@@ -800,7 +823,8 @@ h2 {
   right: 22px;
 }
 
-.bbk img {
+.bbk img,
+.bbk-v {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -828,6 +852,139 @@ h2 {
   --mw: 270px;
   left: 760px;
   bottom: 36px;
+}
+
+.bbk-v {
+  object-fit: cover;
+  background: #fff700;
+}
+
+/* MEDIYEAH: coperta brandbook-ului, vie, cu glitch-ul de pe site */
+.mdy {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0b0b14;
+  color: #f4f2ec;
+  box-shadow:
+    0 40px 80px -36px rgba(20, 14, 40, 0.55),
+    0 0 0 1.5px rgba(17, 17, 19, 0.08);
+}
+
+.mdy-t {
+  position: absolute;
+  left: 4%;
+  top: 6%;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mdy-logo {
+  position: absolute;
+  left: 15%;
+  top: 25%;
+  width: 70%;
+  --g: 1.6%;
+  --dot: #a98bff;
+}
+
+.mdy-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mdy-logo .gl-c {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mdy-logo .gl-c1 {
+  color: #a98bff;
+  --dot: #a98bff;
+}
+
+.mdy-logo .gl-c2 {
+  color: #f4f2ec;
+  --dot: #f4f2ec;
+}
+
+.mdy-logo.glitching > svg:first-of-type {
+  animation: glS 0.52s steps(1) both;
+}
+
+.mdy-logo.glitching > .gl-c1 {
+  opacity: 1;
+  animation: glA 0.52s steps(1) both;
+}
+
+.mdy-logo.glitching > .gl-c2 {
+  opacity: 1;
+  animation: glB 0.52s steps(1) both;
+}
+
+.mdy-bb,
+.mdy-yeah {
+  position: absolute;
+  bottom: 7%;
+  font-family: var(--meme);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.mdy-bb {
+  left: 4%;
+  font-size: 46px;
+}
+
+.mdy-yeah {
+  right: 4%;
+  color: #a98bff;
+  font-size: 22px;
+  text-align: right;
+}
+
+@keyframes glA {
+  0% { clip-path: inset(12% 0 70% 0); transform: translate(calc(var(--g) * -1.4), 0); }
+  12% { clip-path: inset(56% 0 18% 0); transform: translate(calc(var(--g) * 1.2), 0); }
+  25% { clip-path: inset(30% 0 52% 0); transform: translate(calc(var(--g) * -0.6), 0); }
+  37% { clip-path: inset(80% 0 4% 0); transform: translate(calc(var(--g) * 1.8), 0); }
+  50% { clip-path: inset(2% 0 86% 0); transform: translate(calc(var(--g) * -1.8), 0); }
+  62% { clip-path: inset(44% 0 40% 0); transform: translate(calc(var(--g) * 0.8), 0); }
+  75% { clip-path: inset(66% 0 20% 0); transform: translate(calc(var(--g) * -1), 0); }
+  87% { clip-path: inset(20% 0 64% 0); transform: translate(calc(var(--g) * 0.5), 0); }
+  100% { clip-path: inset(50% 0 50% 0); transform: none; }
+}
+
+@keyframes glB {
+  0% { clip-path: inset(64% 0 12% 0); transform: translate(calc(var(--g) * 1.1), 0); }
+  12% { clip-path: inset(8% 0 78% 0); transform: translate(calc(var(--g) * -1.5), 0); }
+  25% { clip-path: inset(40% 0 36% 0); transform: translate(calc(var(--g) * 1.6), 0); }
+  37% { clip-path: inset(18% 0 70% 0); transform: translate(calc(var(--g) * -0.7), 0); }
+  50% { clip-path: inset(72% 0 6% 0); transform: translate(calc(var(--g) * 1.3), 0); }
+  62% { clip-path: inset(26% 0 58% 0); transform: translate(calc(var(--g) * -1.9), 0); }
+  75% { clip-path: inset(50% 0 30% 0); transform: translate(calc(var(--g) * 0.9), 0); }
+  87% { clip-path: inset(4% 0 90% 0); transform: translate(calc(var(--g) * -0.4), 0); }
+  100% { clip-path: inset(50% 0 50% 0); transform: none; }
+}
+
+@keyframes glS {
+  0% { transform: none; }
+  15% { transform: translate(calc(var(--g) * 0.3), 0) skewX(-6deg); }
+  30% { transform: translate(calc(var(--g) * -0.4), 0); }
+  45% { transform: skewX(8deg); }
+  60% { transform: translate(calc(var(--g) * 0.2), 0) skewX(-3deg); }
+  80% { transform: translate(calc(var(--g) * -0.2), 0); }
+  100% { transform: none; }
 }
 
 /* poza ta, ca un polaroid lipit lângă brandbook-uri */
@@ -1855,7 +2012,8 @@ h2 {
   margin: 0;
 }
 
-.pv-card img {
+.pv-card img,
+.pv-card .bbk-v {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;

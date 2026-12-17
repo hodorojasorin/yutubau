@@ -989,12 +989,57 @@
       }
     }
   }
+  var fsBtn = $("#hud-fs");
+  if (fsBtn)
+    fsBtn.addEventListener("click", function () {
+      fullscreen();
+      fsBtn.blur();
+    });
+
+  // ---------- MEDIYEAH: glitch-ul de pe site, din când în când ----------
+  $$(".mdy-logo").forEach(function (w) {
+    var sv = w.querySelector("svg");
+    ["gl-c gl-c1", "gl-c gl-c2"].forEach(function (cl) {
+      var k = sv.cloneNode(true);
+      k.setAttribute("class", cl);
+      k.setAttribute("aria-hidden", "true");
+      w.appendChild(k);
+    });
+    if (reduce) return;
+    (function loop() {
+      w.classList.remove("glitching");
+      void w.offsetWidth;
+      w.classList.add("glitching");
+      setTimeout(function () { w.classList.remove("glitching"); }, 540);
+      setTimeout(loop, 1600 + Math.random() * 2200);
+    })();
+  });
+
+  // ---------- ARSENI: animația din Figma; dacă fișierul lipsește, rămâne coperta ----------
+  $$("video.bbk-v").forEach(function (v) {
+    v.addEventListener("error", function () {
+      var im = new Image();
+      im.src = v.getAttribute("poster");
+      im.alt = "Brandbook ARSENI";
+      v.replaceWith(im);
+    });
+    var pr = v.play && v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  });
+
   addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t.closest && t.closest("input,textarea,select,[contenteditable]")) return;
     if (document.querySelector(".rm-modal:not([hidden])")) return;
-    var k = e.key;
+    var k = e.key,
+      c = e.code;
+    // după poziția tastei (e.code), ca F, B, W, N, P să meargă pe orice layout (RO, RU, EN)
+    if (c === "KeyF") k = "f";
+    else if (c === "KeyB") k = "b";
+    else if (c === "KeyW") k = "w";
+    else if (c === "KeyN") k = "n";
+    else if (c === "KeyP") k = "p";
     if (k === "F5") {
       e.preventDefault();
       fullscreen(true);
@@ -1084,10 +1129,22 @@
 
   // pornim după ce s-au încărcat fonturile (altfel liniile titlurilor se taie greșit)
   var started = false;
+  // numele erei de pe card („consumator”, „anticipare”) se micșorează dacă nu încape
+  function fitCards() {
+    $$(".cf-t").forEach(function (t) {
+      t.style.fontSize = "";
+      t.style.whiteSpace = "nowrap";
+      var w = t.clientWidth,
+        sw = t.scrollWidth;
+      if (w && sw > w) t.style.fontSize = (3.4 * (w / sw) * 0.97).toFixed(3) + "em";
+    });
+  }
   function start() {
     if (started) return;
     started = true;
     $$("[data-split],[data-words]").forEach(split);
+    fitCards();
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitCards);
     go(0);
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
