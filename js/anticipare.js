@@ -793,6 +793,29 @@
     tl.fromTo($(".pv-chip", s), { autoAlpha: 0, scale: 0.4, rotation: -10 }, { autoAlpha: 1, scale: 1, rotation: -2, duration: 0.6, ease: "back.out(2.4)" }, 1.2);
     idle.push(gsap.to(card, { y: "-=12", duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.8 }));
     cursor(tl, idle, cur, { x: card.offsetLeft + 500, y: card.offsetTop + 290 }, [2100, 900], 1.6);
+    // animația ARSENI: o dată cu sunet de la început, apoi în buclă fără sunet
+    var v = $("video.pv-snd", s);
+    function quiet() {
+      if (!v || v.tagName !== "VIDEO") return;
+      v.onended = null;
+      v.muted = true;
+      v.loop = true;
+      var q = v.play();
+      if (q && q.catch) q.catch(function () {});
+    }
+    tl.add(function () {
+      if (exporting || !v || v.tagName !== "VIDEO") return;
+      v.loop = false;
+      v.muted = false;
+      v.volume = 0.8;
+      try {
+        v.currentTime = 0;
+      } catch (e) {}
+      v.onended = quiet;
+      var p = v.play();
+      if (p && p.catch) p.catch(quiet); // browserul nu lasă sunet fără click: merge fără
+    }, 0.5);
+    idle.push({ kill: quiet }); // când pleci de pe slide, sunetul se oprește
     var st = gsap.timeline({ paused: true });
     st.fromTo(key, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0).add(read(key, 1.4), 0);
     return { tl: tl, idle: idle, steps: [st] };
